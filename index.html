@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summit: GRE Vocab Expedition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Bowlby+One+SC&family=Yellowtail&family=Silkscreen:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,500..700;1,6..72,500..700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a field expedition kit on a desk; typewriter labels, chunky stamped titles, playful but exact.
+   IDEA: a printed sea chart pinned in a wooden frame; the GRE mountain rises out of it; words are altitudes.
+   PICTURE: a pixel-art banner of the range hanging over the chart, an inked mountain island, a live altimeter.
+   COLOUR and TYPE: wood brown frame, parchment, chart-sea blue, navy tickets with gold rules, pin red; VT323 + Bowlby One SC + Yellowtail + Silkscreen.
+   LAYOUT: one framed chart; parchment header cells on top; screens are tickets, cards and envelopes laid on the sea. */
+:root{color-scheme:light dark;
+--wood:light-dark(#5b3b22,#2a1c12);--wood2:light-dark(#4b301b,#20150d);
+--paper:light-dark(#f3e6c6,#2c271f);--paper2:light-dark(#e8d6aa,#383024);--ink:light-dark(#2b2118,#efe2c2);--ink2:light-dark(#6b5640,#b8a684);
+--sea:light-dark(#a9c5d1,#24343d);--sea2:light-dark(#93b4c3,#1b2a32);--line:light-dark(rgba(43,33,24,.22),rgba(239,226,194,.18));
+--navy:light-dark(#22344f,#16233a);--gold:light-dark(#c9a25a,#d8b46a);--red:light-dark(#b8322b,#e0574a);--teal:light-dark(#2a8f86,#4fc0b5);--brown:light-dark(#6b4428,#7a5333);
+--t0:light-dark(#8b7a52,#bba877);--t1:light-dark(#4d7a3a,#86bd6f);--t2:light-dark(#a0652e,#dc9a5b);--t3:light-dark(#2f7f95,#70bfd2);--t4:light-dark(#5b4b8a,#a796e2);--t5:light-dark(#b8322b,#e0574a);--ice:var(--t3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:21px/1.25 VT323,ui-monospace,monospace;overflow-x:clip;min-height:100vh;background:var(--wood) repeating-linear-gradient(180deg,transparent 0 22px,rgba(0,0,0,.09) 22px 24px,transparent 24px 61px,rgba(255,255,255,.04) 61px 62px)}
+h1,h2,h3{margin:0;font-weight:400;line-height:1.05;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.desk{max-width:980px;margin:0 auto;padding:clamp(8px,2.4vw,28px)}
+.frame{background:var(--paper);border:3px solid var(--ink);box-shadow:0 0 0 5px var(--paper),0 0 0 7px var(--ink),0 20px 60px rgba(0,0,0,.55);position:relative}
+.hdr{display:grid;grid-template-columns:64px minmax(0,1fr) auto 64px;border-bottom:3px solid var(--ink);background:var(--paper) radial-gradient(rgba(43,33,24,.07) 1px,transparent 1.2px) 0 0/7px 7px}
+.hdr>*{display:flex;align-items:center;min-height:64px}
+.hcell{justify-content:center;border:0;background:none;padding:0}
+.hcell:first-child{border-right:3px solid var(--ink)}.hcell:last-child{border-left:3px solid var(--ink)}
+.hcell svg{width:30px;height:30px}
+.hmid{flex-direction:column;align-items:flex-start;justify-content:center;padding:4px 16px;gap:0}
+.hmid small{font-size:17px;letter-spacing:.14em;color:var(--ink2)}
+.hmid b{font-weight:400;font-size:28px;letter-spacing:.02em}
+.hpips{gap:5px;padding:0 14px}
+.hpips i{width:12px;height:12px;border:2px solid var(--ink);display:block}
+.hpips i.e{width:14px;height:0;border-width:0 0 2px;border-style:dashed}
+.chart{position:relative;padding:clamp(14px,3vw,34px) clamp(10px,3vw,34px) 40px;min-height:640px;overflow:hidden;
+ background-color:var(--sea);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='40'%3E%3Cpath d='M6 12q3-3 6 0t6 0M38 30q3-3 6 0t6 0' fill='none' stroke='%23224455' stroke-opacity='.16' stroke-width='1.3'/%3E%3C/svg%3E"),
+  linear-gradient(90deg,transparent calc(100% - 1px),rgba(43,33,24,.12) 0),linear-gradient(transparent calc(100% - 1px),rgba(43,33,24,.12) 0);
+ background-size:64px 40px,120px 120px,120px 120px}
+.screen{display:none}.screen.on{display:block;animation:enter .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:var(--paper);border:3px solid var(--ink);box-shadow:6px 7px 0 rgba(43,33,24,.85);padding:clamp(14px,3vw,24px);position:relative}
+.muted{color:var(--ink2)}
+.num{font-family:VT323,monospace;font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid currentColor;padding:0 8px;font-size:18px;letter-spacing:.04em;white-space:nowrap;background:var(--paper)}
+.dot{width:11px;height:11px;display:inline-block;background:currentColor;flex:none}
+.cap{letter-spacing:.14em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:3px solid var(--ink);background:var(--paper);padding:8px 18px;min-height:50px;font-size:22px;letter-spacing:.08em;text-transform:uppercase;box-shadow:4px 5px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(4px,5px);box-shadow:0 0 0 var(--ink)}
+.btn.red{background:var(--navy);color:#f3e6c6;box-shadow:inset 0 0 0 3px var(--navy),inset 0 0 0 5px var(--gold),4px 5px 0 var(--ink)}
+.btn.red:active{box-shadow:inset 0 0 0 3px var(--navy),inset 0 0 0 5px var(--gold)}
+.btn.ice{background:var(--teal);color:#fff7e2}
+.btn.ghost{box-shadow:none;background:var(--paper)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+</style>
+<div class="desk">
+<div class="frame" id="sheet">
+<header class="hdr">
+  <button class="hcell" id="home-btn" aria-label="Back to base camp"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M5 8h20M5 15h20M5 22h20" stroke="currentColor" stroke-width="3.4"/></svg></button>
+  <div class="hmid"><small class="cap" id="exno">Expedition #1</small><b id="exdate">Today</b></div>
+  <div class="hpips" id="hpips" aria-label="Today's legs"></div>
+  <button class="hcell" id="snd" aria-label="Toggle sound"></button>
+</header>
+<main class="chart">
+
+<!-- HOME -->
+<style>
+.banner{position:relative;width:min(560px,100%);margin:-6px auto 0;filter:drop-shadow(5px 7px 0 rgba(43,33,24,.75))}
+.banner canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.ptitle{position:absolute;left:0;right:0;top:22%;text-align:center;font:700 clamp(38px,9vw,74px)/1 Silkscreen,monospace;letter-spacing:.04em;
+ color:#f2d27a;background:linear-gradient(#fff0b0 0 38%,#e0b24a 38% 70%,#b07a2a 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(3px 0 0 #2b2118) drop-shadow(-3px 0 0 #2b2118) drop-shadow(0 3px 0 #2b2118) drop-shadow(0 -3px 0 #2b2118) drop-shadow(3px 4px 0 rgba(43,33,24,.5))}
+.bcap{position:absolute;left:0;right:0;bottom:23%;text-align:center;font:400 clamp(11px,2.2vw,16px) Silkscreen,monospace;letter-spacing:.3em;color:#2b2118}
+.bcap b{color:var(--t1)}
+.island{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center;margin:14px 0 18px}
+.mtn{width:100%;height:auto;display:block;filter:drop-shadow(0 0 7px rgba(255,255,255,.35))}
+.mtn .route{stroke-dasharray:5 7;animation:march 18s linear infinite}
+@keyframes march{to{stroke-dashoffset:-240}}
+.mtn .flag{transform-box:fill-box;transform-origin:0 100%;animation:wave 1.6s ease-in-out infinite}
+@keyframes wave{50%{transform:skewY(-8deg) scaleX(.9)}}
+.note-card{transform:rotate(-1.2deg)}
+.note-card h1{font:400 clamp(30px,5vw,44px)/1 "Bowlby One SC",sans-serif;color:var(--ink)}
+.note-card h1 span{color:var(--red)}
+.note-card p{margin:10px 0 0;font-size:21px}
+.pinhead{position:absolute;top:-14px;left:50%;width:22px;height:28px;transform:translateX(-50%)}
+.console{background:var(--paper);border:3px solid var(--ink);box-shadow:7px 8px 0 rgba(43,33,24,.85);padding:14px;display:grid;gap:14px}
+.strip{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border:2px solid var(--ink);background:var(--paper) radial-gradient(rgba(43,33,24,.06) 1px,transparent 1.2px) 0 0/6px 6px;transform:rotate(-.4deg)}
+.strip>div{padding:6px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:19px;letter-spacing:.1em;text-transform:uppercase}
+.strip>div+div{border-left:2px dashed var(--ink)}
+.strip .fire{color:var(--red)}
+.step{display:flex;align-items:center;border:2px solid var(--ink);background:var(--paper)}
+.step button{width:40px;height:40px;border:0;background:transparent;font-size:26px}
+.step output{min-width:44px;text-align:center;font-size:26px}
+.go{display:grid;grid-template-columns:minmax(0,1fr) 64px;border:3px solid var(--ink);background:var(--navy);color:#f3e6c6;box-shadow:inset 0 0 0 4px var(--navy),inset 0 0 0 6px var(--gold),5px 6px 0 var(--ink);padding:0;text-align:center;transition:transform .08s}
+.go:active{transform:translate(4px,5px)}
+.go>span{padding:16px 12px;display:grid;gap:2px}
+.go b{font-weight:400;font-size:clamp(26px,4.4vw,36px);letter-spacing:.16em}
+.go small{font-size:18px;letter-spacing:.12em;color:#e6cf9a}
+.go i{font-style:normal;border-left:2px solid var(--gold);display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:24px;letter-spacing:.1em;color:var(--gold);margin:6px 6px 6px 0}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{position:relative;border:3px solid var(--ink);min-height:96px;padding:0;overflow:hidden;box-shadow:4px 5px 0 var(--ink);transition:transform .08s}
+.tile:active{transform:translate(4px,5px);box-shadow:none}
+.tile.sea{background:var(--sea) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='100'%3E%3Cpath d='M-10 100 Q40 40 110 70 T220 50 T320 80 V100Z' fill='%23f3e6c6' stroke='%232b2118' stroke-width='3'/%3E%3C/svg%3E") bottom/cover no-repeat}
+.tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-40%) rotate(-3deg);display:flex;align-items:center;gap:10px;background:#f7ecd2;border:2px solid #2b2118;padding:4px 14px;color:#2b2118;white-space:nowrap}
+.tag .d{display:grid;text-align:center;line-height:.9;border-right:2px dashed #2b2118;padding-right:10px;font-size:15px;color:var(--red)}
+.tag .d b{font:400 26px "Bowlby One SC";color:#2b2118}
+.tag>b{font:400 24px "Bowlby One SC",sans-serif;letter-spacing:.02em}
+.tile.learn{background:var(--paper);box-shadow:4px 5px 0 var(--red)}
+.tile.learn span{display:flex;align-items:baseline;justify-content:center;gap:10px;height:100%;padding:18px 10px;transform:rotate(-2deg)}
+.tile.learn em{font:400 38px Yellowtail,cursive;color:var(--red)}
+.tile.learn b{font:400 34px "Bowlby One SC",sans-serif}
+.stampbox{position:absolute;top:8px;right:10px;width:26px;height:30px;background:var(--teal);border:2px dashed #f7ecd2;outline:2px solid var(--ink)}
+.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px;align-items:start}
+.item{position:relative;border:0;padding:0;background:none;text-align:center;transition:transform .15s}
+.item:hover{transform:rotate(0) translateY(-4px)!important}
+.book{height:170px;border:3px solid #22160d;background:var(--brown) repeating-linear-gradient(45deg,transparent 0 3px,rgba(0,0,0,.08) 3px 4px);box-shadow:inset -12px 0 0 rgba(0,0,0,.25),5px 6px 0 rgba(43,33,24,.85);display:flex;align-items:center;justify-content:center;transform:rotate(-2deg)}
+.book .lbl{background:#f7ecd2;border:2px solid #22160d;padding:6px 10px;color:#2b2118;width:84%}
+.lbl b{display:block;font:400 22px "Bowlby One SC",sans-serif;line-height:1}
+.lbl small{font-size:17px;color:var(--red)}
+.pass{height:170px;border:3px solid #0e1626;background:var(--navy);color:var(--gold);box-shadow:5px 6px 0 rgba(43,33,24,.85);display:grid;place-content:center;gap:8px;transform:rotate(2deg)}
+.pass svg{width:46px;height:46px;margin:0 auto}
+.pass b{font-weight:400;letter-spacing:.24em;font-size:22px}
+.pass small{font-size:19px}
+.ticket{border:3px solid var(--ink);background:#f7ecd2;color:#2b2118;padding:14px 10px;box-shadow:5px 6px 0 rgba(43,33,24,.85);transform:rotate(-3deg);margin-top:20px;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;text-align:left;
+ -webkit-mask:radial-gradient(circle at 0 50%,transparent 9px,#000 10px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 9px,#000 10px) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 50%,transparent 9px,#000 10px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 9px,#000 10px) right/51% 100% no-repeat}
+.ticket .d{display:grid;text-align:center;border-right:2px dashed #2b2118;padding:0 10px;line-height:.9;color:var(--red);font-size:16px}
+.ticket .d b{font:400 30px "Bowlby One SC";color:#2b2118}
+.ticket>b{font:400 22px "Bowlby One SC";line-height:1}
+.ticket small{display:block;font-size:17px;color:#6b5640}
+.env{margin-top:22px;height:118px;border:3px solid var(--ink);background:#f7ecd2;transform:rotate(3deg);box-shadow:5px 6px 0 rgba(43,33,24,.85);display:grid;place-content:center;position:relative;
+ background-image:repeating-linear-gradient(135deg,var(--red) 0 10px,#f7ecd2 10px 20px,#2a4a7a 20px 30px,#f7ecd2 30px 40px)}
+.env::before{content:"";position:absolute;inset:9px;background:#f7ecd2;clip-path:polygon(0 0,50% 42%,100% 0,100% 100%,0 100%)}
+.env .lbl{position:relative;border:2px solid #2b2118;padding:2px 10px;background:#f7ecd2;color:#2b2118}
+.bearing{margin-top:26px}
+.namecard[hidden]{display:none}
+.namecard{display:grid;gap:8px;margin:0 0 18px;background:var(--paper);border:3px solid var(--ink);box-shadow:7px 8px 0 rgba(43,33,24,.85);padding:16px 18px;transform:rotate(-.4deg)}
+.namecard b{font:400 26px "Bowlby One SC",sans-serif;font-weight:400}.namecard input{flex:1;min-width:160px;font:24px VT323,monospace;padding:6px 12px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);min-height:50px;border-radius:0}
+.bk .btn{font-size:16px;min-height:38px;padding:2px 10px;box-shadow:none}
+.progcard{margin-top:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;background:var(--paper);border:3px solid var(--ink);box-shadow:7px 8px 0 rgba(43,33,24,.85);padding:16px 18px}
+.ringwrap{position:relative;width:180px;height:180px}
+.ring{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:14}
+.rbg{stroke:var(--paper2);stroke:color-mix(in srgb,var(--ink) 12%,var(--paper))}
+.rseen{stroke:var(--gold);stroke-width:14;opacity:.55;stroke-dasharray:377 377;stroke-dashoffset:377;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.rknown{stroke:var(--red);stroke-dasharray:377 377;stroke-dashoffset:377;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1) .15s}
+#rticks line{stroke:var(--ink);stroke-width:2}
+.ringtxt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1}
+.ringtxt b{font:400 44px "Bowlby One SC",sans-serif;color:var(--red)}
+.ringtxt small{font-size:17px;color:var(--ink2);margin-top:4px}
+.progside p{margin:8px 0 6px;font-size:18px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:18px}.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-top:12px}
+.mini{position:relative;border:0;background:none;padding:0;width:40px;height:40px;transition:transform .15s}
+.mini:hover{transform:scale(1.15)}
+.mini svg{width:100%;height:100%;transform:rotate(-90deg)}
+.mini circle{fill:none;stroke-width:5}
+.mini span{position:absolute;inset:0;display:grid;place-content:center;font-size:16px}
+.mini.full span{color:var(--red)}
+@media(max-width:600px){.progcard{grid-template-columns:1fr;justify-items:center;text-align:left}.ringwrap{width:160px;height:160px}}
+.kit{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.seg{display:flex;flex-wrap:wrap;gap:6px;padding:6px 10px}
+.seg button{border:2px solid var(--ink);background:var(--paper);font:19px VT323,monospace;letter-spacing:.08em;text-transform:uppercase;padding:2px 10px;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.setopts{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;border:2px dashed var(--line)}
+.hardnb{height:150px;margin-top:10px;border:3px solid var(--ink);background:#f7ecd2 repeating-linear-gradient(transparent 0 17px,rgba(43,33,24,.14) 17px 18px);box-shadow:5px 6px 0 rgba(43,33,24,.85);transform:rotate(-2deg);display:grid;place-content:center;gap:2px;color:#2b2118;border-left:12px solid var(--red)}
+.hardnb .stars{font-size:34px;color:var(--gold);line-height:1;-webkit-text-stroke:1.5px #2b2118}
+.hardnb b{font:400 22px "Bowlby One SC",sans-serif}.hardnb small{font-size:17px;color:var(--red)}
+.blank{display:inline-block;min-width:4.2em;border-bottom:3px solid var(--ink);color:var(--red);font-style:italic;text-align:center;padding:0 .15em}
+.blank.fill{border-bottom-color:var(--red)}
+.qinst{margin:10px 0 0;color:var(--ink2);font-size:19px}
+.qopts{display:grid;gap:10px;margin-top:16px}
+.qopts.se{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qopts.tc2{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.qcol{display:grid;gap:8px;align-content:start}.qcol h4{margin:0;font-size:18px;letter-spacing:.16em;text-transform:uppercase;font-weight:400;color:var(--ink2)}
+.qo{border:3px solid var(--ink);background:var(--paper);font:22px VT323,monospace;letter-spacing:.04em;padding:6px 12px;min-height:48px;text-align:left;box-shadow:3px 3px 0 var(--ink);transition:transform .08s}
+.qo[aria-pressed=true]{background:var(--navy);color:#f3e6c6}
+.qo.ok{background:var(--t1);color:#fff7e2}.qo.no{background:var(--red);color:#fff7e2;animation:shake .4s}.qo.miss{outline:3px dashed var(--t1);outline-offset:2px}
+.star{border:2px solid var(--gold);background:transparent;color:inherit;font:18px VT323,monospace;letter-spacing:.08em;padding:2px 10px;min-height:34px;margin-top:10px}
+.star.on{background:var(--gold);color:#2b2118}
+@media(max-width:700px){.kit{grid-template-columns:repeat(2,minmax(0,1fr))!important}.qopts.se{grid-template-columns:1fr}.qopts.tc2{grid-template-columns:1fr}}
+.bearing h3,.sechead{display:flex;align-items:center;gap:12px;font-size:19px;letter-spacing:.2em;text-transform:uppercase}
+.bearing h3::after,.sechead::after{content:"";flex:1;border-top:2px dashed currentColor;opacity:.5}
+.bl{display:grid;grid-template-columns:20px 110px minmax(0,1fr);gap:12px;align-items:center;padding:7px 2px;border-bottom:2px solid var(--line)}
+.bl .q{color:var(--ink)}
+@media(max-width:700px){.island{grid-template-columns:1fr}.kit{grid-template-columns:repeat(2,minmax(0,1fr))}.strip{grid-template-columns:1fr}.strip>div+div{border-left:0;border-top:2px dashed var(--ink)}}
+@media(max-width:460px){.tiles{grid-template-columns:1fr}.bl{grid-template-columns:16px 90px minmax(0,1fr);font-size:18px}.hdr{grid-template-columns:52px minmax(0,1fr) auto 52px}.hpips{padding:0 6px}}
+</style>
+<section class="screen on" id="s-home">
+  <div class="banner" id="banner"><canvas id="bcv" width="200" height="74" aria-hidden="true"></canvas><h1 class="ptitle">Summit</h1><div class="bcap"><span id="bcap">8,848 m</span> <b>◆</b> the ascent</div></div>
+  <div class="island">
+    <div class="card note-card"><svg class="pinhead" viewBox="0 0 22 28" aria-hidden="true"><path d="M11 27 V14" stroke="#2b2118" stroke-width="2.4"/><circle cx="11" cy="9" r="8" fill="var(--red)" stroke="#2b2118" stroke-width="2.4"/><circle cx="8" cy="6.5" r="2.2" fill="#fff" opacity=".7"/></svg>
+      <h1>The higher the word, the <span>rarer</span> the air</h1>
+      <p>A GRE vocabulary expedition across GregMat's 38 groups and 1,112 words. Every prompt has many routes. Obscure words climb higher.</p></div>
+    <svg class="mtn" id="mtn" viewBox="0 0 420 300" role="img" aria-label="An inked mountain rising from the chart with a dotted route through six altitude bands"></svg>
+  </div>
+  <div class="namecard" id="namecard" hidden><b>What should we call you, climber?</b><span class="muted">Your name goes in your logbook and your shared climbs. It stays in this browser.</span>
+    <form class="row" id="nameform" autocomplete="off"><input id="namein" maxlength="24" placeholder="Your name" aria-label="Your name"><button class="btn red" type="submit">Start climbing</button><button class="btn ghost" type="button" id="nameskip">Skip</button></form></div>
+  <div class="console">
+    <div class="strip"><div><span>Groups</span><div class="step"><button id="rf-m" aria-label="Lower first group">−</button><output id="rf">1</output><button id="rf-p" aria-label="Raise first group">+</button></div><span>to</span><div class="step"><button id="rg-m" aria-label="Lower last group">−</button><output id="rg">38</output><button id="rg-p" aria-label="Raise last group">+</button></div></div>
+      <div class="seg" id="spre" role="group" aria-label="Quick ranges"><button data-r="1-5">1–5</button><button data-r="1-10">1–10</button><button data-r="1-20">1–20</button><button data-r="1-38">All</button></div></div>
+    <div class="setopts"><div class="seg" id="stype" role="group" aria-label="Question type"><button data-v="mixed">Mixed GRE</button><button data-v="se">Sentence equiv.</button><button data-v="tc">Text completion</button><button data-v="cx">In context</button><button data-v="word">Word climb</button></div>
+      <div class="seg" id="sdiff" role="group" aria-label="Difficulty"><button data-v="standard">Standard</button><button data-v="hard">Hard</button></div>
+      <div class="seg" id="slen" role="group" aria-label="Set length"><button data-v="5">5</button><button data-v="7">7</button><button data-v="10">10</button></div></div>
+    <button class="go" id="go-daily"><span><b id="daily-k">Start a practice set</b><small id="daily-sub"></small></span><i id="stub">Set 1</i></button>
+    <div class="msg err" id="setmsg" style="margin:0"></div>
+    <div class="tiles">
+      <button class="tile sea" id="go-trail"><svg style="position:absolute;left:44%;top:6px;width:22px;height:28px" viewBox="0 0 22 28" aria-hidden="true"><path d="M11 27 V14" stroke="#2b2118" stroke-width="2.4"/><circle cx="11" cy="9" r="8" fill="var(--red)" stroke="#2b2118" stroke-width="2.4"/></svg><span class="tag"><span class="d">camp<b id="nextcamp">1</b></span><b>The trail</b></span></button>
+      <button class="tile learn" id="go-guide"><span class="stampbox"></span><span><em>Learn</em><b>Words</b></span></button>
+    </div>
+  </div>
+  <section class="progcard" aria-label="Words known">
+    <div class="ringwrap"><svg viewBox="0 0 140 140" class="ring" aria-hidden="true"><circle cx="70" cy="70" r="60" class="rbg"/><circle cx="70" cy="70" r="60" class="rseen" id="rseen" style="display:none"/><circle cx="70" cy="70" r="60" class="rknown" id="rknown"/><g id="rticks"></g></svg>
+      <div class="ringtxt"><b id="kn">0</b><small id="ksub">of 1,112 words<br>0 of 38 camps</small></div></div>
+    <div class="progside"><h3 class="sechead">Words conquered</h3>
+      <p class="muted" id="kntxt">Every camp you clear on the trail (flag planted) adds all of its words to the ring. Tap a group to go to its camp.</p>
+      <div class="legend"><span><i style="background:var(--red)"></i>Cleared camps</span><span id="knr"></span></div><div class="muted" id="syncst" style="font-size:16px;margin-top:4px"></div>
+      <div class="row bk" style="margin-top:8px"><button class="btn ghost" id="bk-copy">Copy backup code</button><button class="btn ghost" id="bk-open">Restore from code</button><button class="btn ghost" id="nm-edit">Change name</button></div>
+      <div id="bk-box" hidden><textarea id="bk-txt" class="share" placeholder="Paste a backup code here" aria-label="Backup code"></textarea><div class="row" style="margin-top:8px"><button class="btn red" id="bk-go">Restore and merge</button><span class="muted" id="bk-msg" style="font-size:17px"></span></div></div>
+      <div class="minis" id="minis"></div></div>
+  </section>
+  <div class="kit">
+    <div class="item" style="transform:rotate(-1deg)"><div class="book"><div class="lbl"><b>Logbook</b><small id="lb-name" style="display:block;color:#2b2118"></small><small id="lb-streak">0 sets</small><div id="stats" style="font-size:17px;color:#2b2118;margin-top:4px"></div></div></div></div>
+    <button class="item" id="go-pass"><div class="pass"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="23" cy="23" r="9" fill="none" stroke="currentColor" stroke-width="3"/><path d="M4 23h38M23 4v38" stroke="currentColor" stroke-width="3"/></svg><b>PASSPORT</b><small id="pass-n">0 of 38 camps</small></div></button>
+    <button class="item" id="go-free"><div class="ticket"><span class="d">free<b>∞</b></span><span><b>Free climb</b><small>no limits</small></span></div></button>
+    <button class="item" id="go-hard"><div class="hardnb"><span class="stars">★</span><b>Difficult</b><small id="hard-n">0 words</small></div></button>
+    <button class="item" id="go-crev"><div class="env"><div class="lbl"><b style="font:400 22px 'Bowlby One SC'">Crevasse</b><small id="crev-k" style="display:block;font-size:17px;color:var(--red)">0 letters</small></div></div></button>
+  </div>
+  <div class="bearing"><h3>The bearing</h3><div id="ladder"></div></div>
+</section>
+
+<style>
+.hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:30px}
+.pips{display:flex;gap:6px}
+.pip{width:30px;height:12px;border:2px solid var(--ink);background:var(--paper)}
+.pip.done{background:var(--ink)}.pip.cur{background:var(--red);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.ropes{font-size:20px;letter-spacing:.08em;text-transform:uppercase;background:var(--paper);border:2px solid var(--ink);padding:2px 10px}
+#tot{font-size:30px;background:var(--navy);color:#f3e6c6;padding:0 12px;border:2px solid var(--ink)}
+.play{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(14px,3vw,26px);align-items:start}
+.route{position:sticky;top:16px;background:var(--paper);border:3px solid var(--ink);box-shadow:6px 7px 0 rgba(43,33,24,.85)}
+.rhead{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:3px solid var(--ink)}
+.rhead small{display:block;font-size:15px;color:var(--ink2);letter-spacing:.14em}
+.rhead b{font-weight:400;font-size:28px;line-height:1}
+.rhead .zone{color:var(--red);font-size:20px;letter-spacing:.14em;text-transform:uppercase;display:inline-block}
+.rhead .zone.pop{animation:zpop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes zpop{0%{transform:scale(1.9) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
+.rmap{padding:10px;background:var(--paper2)}
+.rmap svg{display:block;width:100%;height:auto;border:2px solid var(--ink);background:#e9d7ad}
+.rmap .zg{transition:opacity .6s,filter .6s;opacity:.38;filter:grayscale(1) sepia(.5)}
+.rmap .zg.on{opacity:1;filter:none}
+.rmap .zl{font:15px VT323,monospace;letter-spacing:.22em;fill:#6b5640}
+.floatm{font:22px VT323,monospace;fill:var(--red);paint-order:stroke;stroke:#f3e6c6;stroke-width:4px;animation:floatup 1.4s ease-out forwards}
+@keyframes floatup{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-34px)}}
+.lmk{font:14px VT323,monospace}
+.alt{position:sticky;top:16px;align-self:start;height:460px;border:3px solid var(--ink);box-shadow:4px 5px 0 rgba(43,33,24,.85);background:linear-gradient(to top,var(--t0) 0 22.6%,var(--t1) 22.6% 39.6%,var(--t2) 39.6% 56.5%,var(--t3) 56.5% 73.5%,var(--t4) 73.5% 90.4%,var(--t5) 90.4%)}
+.alt::after{content:"";position:absolute;inset:0;background:var(--paper) repeating-linear-gradient(transparent 0 9px,var(--line) 9px 10px);transform-origin:top;transform:scaleY(var(--cover,1));transition:transform 1.3s cubic-bezier(.2,.9,.2,1)}
+.alt .ticks{position:absolute;inset:0;z-index:2;pointer-events:none}
+.alt .ticks i{position:absolute;left:0;right:0;border-top:2px dashed var(--ink);font-size:16px;font-style:normal;padding:0 3px;color:var(--ink);opacity:.7}
+.alt .pin{position:absolute;z-index:3;left:-12px;right:-12px;bottom:0;height:0;transition:bottom 1.3s cubic-bezier(.2,.9,.2,1)}
+.alt .pin svg{position:absolute;left:50%;bottom:-2px;width:36px;height:42px;transform:translateX(-50%)}
+.alt .pin.drop svg{animation:drop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes drop{from{transform:translate(-50%,-140px);opacity:0}}
+.prompt{background:var(--paper);border:3px solid var(--ink);box-shadow:7px 8px 0 rgba(43,33,24,.85);padding:clamp(16px,3vw,26px);position:relative}
+.prompt::before{content:"";position:absolute;inset:6px;border:2px dashed var(--line);pointer-events:none}
+.prompt.in{animation:dealt .55s cubic-bezier(.2,.9,.2,1)}
+@keyframes dealt{from{transform:translateX(60px) rotate(3deg);opacity:0}}
+.ptype{display:inline-block;color:#f7ecd2;padding:2px 12px;font-size:20px;letter-spacing:.18em;text-transform:uppercase;border:2px solid var(--ink);transform:rotate(-2deg)}
+.prompt h2{font:600 clamp(28px,4.8vw,40px)/1.08 Newsreader,Georgia,serif;margin:14px 0 6px}
+.prompt h2 em{color:var(--red)}
+.prompt .sub{color:var(--ink2);margin:0;font-size:20px}
+.guess{display:flex;gap:12px;margin-top:20px}
+.guess input{flex:1;font:26px VT323,monospace;letter-spacing:.06em;padding:8px 14px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);min-height:56px;border-radius:0;box-shadow:inset 3px 3px 0 var(--line)}
+.guess input.bad{animation:shake .4s;border-color:var(--red)}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.msg{min-height:28px;margin-top:10px;font-size:20px;background:color-mix(in srgb,var(--paper) 80%,transparent);padding:0 6px}
+.msg:empty{background:none}#setmsg:empty{display:none}
+.msg.err{color:var(--red)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.tools .btn{font-size:18px;min-height:44px;padding:4px 12px}
+.reveal{margin-top:18px}
+.reveal>.res-top,.reveal>.def,.reveal>.meta,.reveal>.ety,.reveal>.note{position:relative}
+.revcard{background:var(--paper);border:3px solid var(--ink);box-shadow:7px 8px 0 rgba(43,33,24,.85);padding:clamp(14px,3vw,24px)}
+.res-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.res-word{font:400 clamp(32px,6vw,50px)/1 "Bowlby One SC",sans-serif;letter-spacing:.01em}
+.altnum{font-size:clamp(36px,5vw,48px);line-height:1;white-space:nowrap}
+.stamp{display:inline-block;border:4px double currentColor;padding:4px 14px;font:400 26px/1 "Bowlby One SC",sans-serif;transform:rotate(-8deg);animation:stamp .55s cubic-bezier(.3,1.5,.5,1) both;animation-delay:.9s;background:color-mix(in srgb,currentColor 12%,var(--paper))}
+@keyframes stamp{0%{transform:scale(2.8) rotate(-18deg);opacity:0}60%{transform:scale(.9) rotate(-6deg);opacity:1}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+.shake{animation:jolt .35s}
+@keyframes jolt{25%{transform:translate(3px,-2px)}50%{transform:translate(-3px,2px)}75%{transform:translate(2px,1px)}}
+.exs{margin:8px 0 0;font:italic 500 18px/1.45 Newsreader,Georgia,serif;border-left:4px solid var(--teal);padding:2px 0 2px 12px}.exs b{font-style:normal;color:var(--red)}
+.def{margin:12px 0 0;font:500 19px/1.4 Newsreader,Georgia,serif}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ety{margin-top:8px;font-size:19px;color:var(--ink2)}
+.note{margin-top:6px;font-size:19px;border-left:4px solid var(--gold);padding-left:10px}
+.routes{margin-top:18px;background:var(--paper);border:3px solid var(--ink);box-shadow:7px 8px 0 rgba(43,33,24,.85);padding:6px 14px 10px}
+.routes h3{font-size:19px;letter-spacing:.2em;text-transform:uppercase;margin:8px 0 4px;display:flex;gap:12px;align-items:center}
+.routes h3::after{content:"";flex:1;border-top:2px dashed currentColor;opacity:.5}
+.rt{display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:7px 2px;border-bottom:2px solid var(--line);cursor:pointer}
+.rt b{font-size:22px;font-weight:400;letter-spacing:.03em}.rt .d{display:block;font:500 16px/1.35 Newsreader,Georgia,serif;color:var(--ink2)}
+.rt.you{background:color-mix(in srgb,var(--red) 14%,transparent)}
+.rt.out{opacity:.6}
+.rt .save{border:2px solid var(--ink);background:var(--paper);font-size:18px;padding:2px 8px;min-height:34px}
+.rt .save.on{background:var(--ink);color:var(--paper)}
+.sum{background:var(--paper);border:3px solid var(--ink);box-shadow:7px 8px 0 rgba(43,33,24,.85);padding:clamp(16px,3vw,28px)}
+.sum h2,.trail-head h2,.camp-head h2,#s-guide h2,.qh{font:400 clamp(30px,5.4vw,46px)/1 "Bowlby One SC",sans-serif!important;font-style:normal!important}
+.big{font-size:clamp(56px,11vw,96px);line-height:1;margin:12px 0 4px;color:var(--red)}
+.legs{display:grid;gap:8px;margin:18px 0}
+.leg{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;border:2px solid var(--ink);background:var(--paper);padding:8px 12px;animation:enter .4s both}
+.leg small{display:block;color:var(--ink2);font-size:16px;letter-spacing:.14em;text-transform:uppercase}
+.leg b{font-weight:400;font-size:22px}
+.share{width:100%;min-height:96px;font:20px VT323,monospace;padding:10px;border:3px solid var(--ink);background:var(--paper2);color:var(--ink);resize:vertical}
+.bell{margin:6px 0 20px;border:3px solid var(--ink);padding:14px 16px;background:var(--navy);color:#f3e6c6;box-shadow:inset 0 0 0 3px var(--navy),inset 0 0 0 5px var(--gold)}
+.fld{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.fld button{border:2px solid var(--gold);background:transparent;color:#f3e6c6;font:19px VT323,monospace;letter-spacing:.12em;text-transform:uppercase;padding:2px 12px;min-height:36px}.fld button[aria-pressed=true]{background:var(--gold);color:#22344f}
+.bell h3{font:400 26px "Bowlby One SC",sans-serif;margin:4px 0 6px;color:#f2d27a}
+.bell .muted{color:#d9c79e!important}
+.bell svg{display:block;width:100%;height:auto;margin:10px 0 6px;--ink:#f3e6c6;--ink2:#d9c79e;--ice:#7fc8d8}
+.bell .k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
+.bell .k b{display:block;font-weight:400;font-size:30px;white-space:nowrap;color:#fff4d6}
+.bell .k small{color:#d9c79e;font-size:17px}
+.trail-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:end;background:var(--paper);border:3px solid var(--ink);padding:14px 18px;box-shadow:6px 7px 0 rgba(43,33,24,.85)}
+#flagcount{font-weight:400;font-size:26px;background:var(--navy);color:#f3e6c6;padding:0 10px}
+.trailbox{margin-top:18px;max-height:68vh;overflow-y:auto;border:3px solid var(--ink);background:var(--sea);box-shadow:6px 7px 0 rgba(43,33,24,.85)}
+.trailbox svg{display:block;width:100%;max-width:440px;margin:0 auto;height:auto}
+.camp{cursor:pointer}
+.camp circle{transition:transform .2s;transform-box:fill-box;transform-origin:center}
+.camp:hover circle,.camp:focus circle{transform:scale(1.18)}
+.camp.next circle{animation:beacon 1.4s ease-in-out infinite}
+@keyframes beacon{50%{stroke-width:7}}
+.prog{transition:stroke-dashoffset 2.2s cubic-bezier(.3,.7,.2,1)}
+#s-camp,#s-cards,#s-quiz,#s-guide{background:var(--paper);border:3px solid var(--ink);box-shadow:7px 8px 0 rgba(43,33,24,.85);padding:clamp(16px,3vw,28px)}
+#s-camp:not(.on),#s-cards:not(.on),#s-quiz:not(.on),#s-guide:not(.on){display:none}
+.camp-head p{font-size:20px}
+.wl{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.wl button{border:2px solid var(--ink);background:var(--paper);padding:2px 10px;font-size:20px;display:inline-flex;gap:6px;align-items:center;min-height:38px}
+.wl button.shaky{border-color:var(--red);color:var(--red)}
+.cardwrap{perspective:1200px;margin:16px auto;max-width:540px}
+.fc{position:relative;height:320px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.8,.3,1);cursor:pointer}
+.fc.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:3px solid var(--ink);background:#f7ecd2;color:#2b2118;box-shadow:6px 7px 0 rgba(43,33,24,.85);padding:22px;display:flex;flex-direction:column;justify-content:center;gap:8px;overflow:auto}
+.face:not(.back){background:var(--navy);color:#f3e6c6;box-shadow:inset 0 0 0 4px var(--navy),inset 0 0 0 6px var(--gold),6px 7px 0 rgba(43,33,24,.85)}
+.face:not(.back) .muted{color:#d9c79e}
+.face.back{transform:rotateY(180deg);justify-content:flex-start}
+.face.back .muted,.face.back .ety{color:#6b5640}
+.face .w{font:400 clamp(34px,7vw,50px)/1.05 "Bowlby One SC",sans-serif;text-align:center;color:#f2d27a}
+.cardbar{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.oxy{height:16px;border:3px solid var(--ink);margin:6px 0 16px;position:relative;overflow:hidden;background:var(--paper)}
+.oxy i{position:absolute;inset:0;background:var(--teal);transform-origin:left;background-image:repeating-linear-gradient(90deg,transparent 0 8px,rgba(0,0,0,.15) 8px 10px)}
+.oxy.low i{background-color:var(--red)}
+.q h2{font:600 clamp(24px,4.4vw,34px)/1.1 Newsreader,Georgia,serif;margin:10px 0 16px}
+.q h2 em{color:var(--red)}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:3px solid var(--ink);background:var(--paper);padding:10px 14px;min-height:54px;font:500 18px/1.3 Newsreader,Georgia,serif;box-shadow:4px 4px 0 var(--ink);transition:transform .08s}
+.opt:active{transform:translate(4px,4px);box-shadow:none}
+.opt.use{font-size:17px;line-height:1.4}
+.opt.ok{background:var(--t1);color:#fff7e2;animation:pop .35s}
+.opt.no{background:var(--red);color:#fff7e2;animation:shake .4s}
+@keyframes pop{50%{transform:scale(1.04)}}
+.combo{font:400 24px "Bowlby One SC",sans-serif;color:var(--red);animation:pop .4s}
+.gtools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:14px 0}
+.gtools input,.gtools select{font:22px VT323,monospace;padding:6px 12px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);min-height:50px;border-radius:0}
+.gi{border-bottom:2px solid var(--line);padding:8px 2px}
+.gi summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;cursor:pointer;list-style:none;align-items:center}
+.gi summary::-webkit-details-marker{display:none}
+.gi summary b{font-weight:400;font-size:24px;letter-spacing:.03em}
+.gi summary span.d{display:block;font:500 16px/1.35 Newsreader,Georgia,serif;color:var(--ink2)}
+#loading{background:var(--paper);border:3px solid var(--ink);padding:40px;text-align:center}
+@media(max-width:760px){.play{grid-template-columns:1fr}.route{position:relative;top:0;order:-1;display:grid;grid-template-columns:minmax(0,1fr) 150px}.route .rhead{flex-direction:column;justify-content:center;border-bottom:0;border-right:3px solid var(--ink)}.rmap{padding:6px}}
+@media(max-width:600px){.alt{position:relative;top:0;min-height:48px;height:48px;margin-top:36px;background:linear-gradient(to right,var(--t0) 0 22.6%,var(--t1) 22.6% 39.6%,var(--t2) 39.6% 56.5%,var(--t3) 56.5% 73.5%,var(--t4) 73.5% 90.4%,var(--t5) 90.4%)}.alt::after{transform-origin:right;transform:scaleX(var(--cover,1))}.alt .ticks{display:none}.alt .pin{top:0;bottom:0!important;left:var(--x,0%);right:auto;width:0;transition:left 1.3s cubic-bezier(.2,.9,.2,1)}.alt .pin svg{bottom:20px}.res-top{grid-template-columns:1fr}.guess{flex-direction:column}.bell .k{grid-template-columns:1fr 1fr}.leg{grid-template-columns:1fr}}
+
+#s-quiz>h2,#s-cards>h2{font-family:"Bowlby One SC",sans-serif!important;font-style:normal!important;line-height:1}
+.bcap{bottom:27%!important}
+</style>
+<!-- PLAY -->
+<section class="screen" id="s-play">
+  <div class="hud">
+    <div class="pips" id="pips"></div>
+    <div class="row"><span class="ropes" id="ropes"></span><span class="num" id="tot" style="font-weight:600">0 m</span></div>
+  </div>
+  <div class="play">
+        <div>
+      <div class="prompt" id="prompt"></div>
+      <form class="guess" id="gform" autocomplete="off"><input id="gin" aria-label="Your word" placeholder="Type a GRE word" autocapitalize="off" spellcheck="false"><button class="btn red" id="gbtn">Climb</button></form>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+      <div class="tools" id="tools"><button class="btn ghost" id="hint">Read the cairn (hint, half height)</button><button class="btn ghost" id="giveup">Turn back (show answers)</button><button class="btn ghost" id="endnow">End climb</button></div>
+      <div class="reveal" id="reveal"></div>
+    </div>
+    <aside class="route" id="route" aria-label="Expedition route">
+      <div class="rhead"><div><small class="cap">Distance climbed</small><b id="rtot">0 m</b></div><div style="text-align:right"><small class="cap" id="rleg">Leg 1 of 5</small><b class="zone" id="rzone">Base camp</b></div></div>
+      <div class="rmap"><svg id="rsvg" viewBox="0 0 300 420" role="img" aria-label="Trail map from base camp to the summit; your climber moves up with every answer"></svg></div>
+    </aside>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="screen sum" id="s-sum"></section>
+
+<!-- TRAIL -->
+<section class="screen" id="s-trail">
+  <div class="trail-head"><div><h2>The trail</h2><p class="muted" style="margin:6px 0 0">Camp 1 at the bottom, 38 at the top. Clear a camp's ridge crossing (80%+) to plant its flag.</p></div><b class="num" id="flagcount"></b></div>
+  <div class="trailbox" id="trailbox"></div>
+</section>
+
+<!-- CAMP -->
+<section class="screen" id="s-camp"></section>
+
+<!-- CARDS -->
+<section class="screen" id="s-cards"></section>
+
+<!-- QUIZ -->
+<section class="screen" id="s-quiz"></section>
+
+<!-- GUIDE -->
+<section class="screen" id="s-guide">
+  <h2 style="font-size:clamp(30px,5vw,42px);font-style:italic">Field guide</h2>
+  <div class="gtools"><input id="gq" placeholder="Search a word, meaning or root, such as 'loqu'" aria-label="Search the field guide"><select id="gg" aria-label="Filter by group"></select></div>
+  <div class="muted" id="gcount" style="font-size:14px"></div>
+  <div id="glist"></div>
+  <div style="text-align:center;margin-top:16px"><button class="btn" id="gmore">Show more</button></div>
+</section>
+<div id="loading">Unpacking 1,112 words…</div>
+</main>
+</div>
+<p style="text-align:center;font-size:17px;margin-top:18px;color:#d9c29a">Word lists: GregMat's 38 groups. Definitions, roots and tags written for this game; altitude = how rarely each word appears in everyday English (wordfreq).</p>
+</div>
+<canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50"></canvas>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TIERS=[['Foothills',0],['Treeline',2000],['Ridge',3500],['Glacier',5000],['Icefall',6500],['Summit',8000]];
+const tierI=a=>{let i=0;TIERS.forEach((t,k)=>{if(a>=t[1])i=k});return i};
+const tcol=i=>`var(--t${i})`;
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const MAXA=8848;
+
+let D,W,CL={},RT={},OPP={},CRUX=[],ALL=[];
+let S={sdiff:'hard',known:{},seen:{},field:'seasoned',from:1,stype:'mixed',slen:7,sets:0,last:[],hard:{},range:38,sound:true,camps:{},crev:{},daily:{},best:0,total:0,saved:{}};
+try{const s=JSON.parse(localStorage.getItem('summit.v1')||'null');if(s)S=Object.assign(S,s)}catch(e){}
+let CLOUD=null,SYNC='local',pushT=null,pushing=false,again=false;
+const saveLocal=()=>{try{localStorage.setItem('summit.v1',JSON.stringify(S))}catch(e){}};
+const save=()=>{S.updatedAt=Date.now();saveLocal();if(CLOUD){clearTimeout(pushT);pushT=setTimeout(push,1200)}};
+async function push(){if(!CLOUD)return;if(pushing){again=true;return}pushing=true;
+ try{await CLOUD.set({s:JSON.stringify(S),at:S.updatedAt||0});setSync('synced')}catch(e){setSync('error')}
+ pushing=false;if(again){again=false;push()}}
+function mergeS(a,b){const n=(a.updatedAt||0)>=(b.updatedAt||0)?a:b,o=Object.assign({},n);const uni=k=>Object.assign({},b[k]||{},a[k]||{});
+ o.known=uni('known');o.seen=uni('seen');o.daily=uni('daily');o.saved=uni('saved');
+ const cs={};for(const src of[b.camps||{},a.camps||{}])for(const g in src){const c=src[g]||{},p=cs[g]||{};cs[g]={flag:!!(c.flag||p.flag)};const bs=Math.max(c.best==null?-1:c.best,p.best==null?-1:p.best);if(bs>=0)cs[g].best=bs}o.camps=cs;
+ o.best=Math.max(a.best||0,b.best||0);o.total=Math.max(a.total||0,b.total||0);o.sets=Math.max(a.sets||0,b.sets||0);o.updatedAt=Math.max(a.updatedAt||0,b.updatedAt||0);return o}
+function setSync(st){SYNC=st;const el=$('#syncst');if(el)el.textContent={synced:'Synced to your Claude account',local:(window.claude?'Saved on this device only (sign in to claude.ai to sync)':'Saved in this browser. Use a backup code to move to another device.'),wait:'Syncing…',error:'Sync failed; saved on this device'}[st]||''}
+function rerender(){if(!W)return;if($('#s-home').classList.contains('on'))home();else header()}
+(async()=>{let db=null,user=null;try{db=await claude.use('db');user=db&&await claude.use('user')}catch(e){}
+ if(!db||!user)return setSync('local');let uid;try{uid=await user.id()}catch(e){}if(!uid)return setSync('local');
+ CLOUD=db.collection('data/users/'+uid).doc('summit');setSync('wait');let first=true;
+ const tm=setTimeout(()=>{if(SYNC==='wait')setSync('local')},10000);
+ try{CLOUD.onSnapshot(sn=>{clearTimeout(tm);const fc=sn.metadata&&sn.metadata.fromCache;
+   if(!sn.exists){if(!fc){first=false;push()}return}
+   if(sn.metadata&&sn.metadata.hasPendingWrites)return;
+   let c=null;try{c=JSON.parse(sn.data().s)}catch(e){}if(!c)return;
+   const before=JSON.stringify(S);S=mergeS(S,c);saveLocal();if(JSON.stringify(S)!==before)rerender();
+   if(first&&!fc){first=false;if(JSON.stringify(S)!==sn.data().s)push();else setSync('synced')}else if(!fc)setSync('synced')},
+  ()=>setSync('error'))}catch(e){setSync('error')}})();
+
+/* ---------- sound ---------- */
+let AC=null;
+function tone(f,d=.12,type='triangle',v=.07,when=0){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+when,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+function noise(d=.18,f=1200,v=.06,when=0,type='bandpass',f2){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+when,n=Math.floor(AC.sampleRate*d),b=AC.createBuffer(1,n,AC.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(1-i/n);
+ const src=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();src.buffer=b;fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+d);fl.Q.value=1.2;g.gain.setValueAtTime(v,t);src.connect(fl).connect(g).connect(AC.destination);src.start(t)}catch(e){}}
+let USER=false;
+const sfx={click(){tone(640,.035,'square',.022);tone(980,.03,'triangle',.02,.015)},soft(){tone(420,.04,'triangle',.035)},thunk(){tone(160,.1,'triangle',.09);tone(110,.12,'sine',.08,.02);noise(.06,600,.03)},
+ whoosh(){if(USER)noise(.32,400,.045,0,'bandpass',2600)},flip(){noise(.12,3000,.05,0,'highpass');tone(700,.04,'triangle',.02,.05)},
+ chime(){tone(880,.12,'triangle',.05);tone(1320,.18,'triangle',.05,.08)},unchime(){tone(660,.1,'triangle',.04);tone(440,.14,'triangle',.04,.07)},
+ learn(){[523,659,784].forEach((f,k)=>tone(f,.12,'sine',.05,k*.06))},sweep(){for(let k=0;k<8;k++)tone(300+k*90,.05,'triangle',.02,k*.07)},ok(i){[392,494,587,784,988,1175].slice(0,2+i).forEach((f,k)=>tone(f,.16,'triangle',.06,k*.08))},bad(){tone(150,.25,'sawtooth',.05);tone(110,.3,'sawtooth',.04,.08)},tick(){tone(880,.04,'square',.025)},stamp(){tone(90,.18,'sine',.2)}};
+function sndUI(){$('#snd').innerHTML=`<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 11h5l7-6v20l-7-6H4z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>${S.sound?'<path d="M20 10q3 5 0 10M23.5 7q6 8 0 16" fill="none" stroke="currentColor" stroke-width="2.4"/>':'<path d="M20 11l7 8M27 11l-7 8" stroke="currentColor" stroke-width="2.6"/>'}</svg>`;$('#snd').setAttribute('aria-pressed',String(S.sound))}
+$('#snd').onclick=()=>{S.sound=!S.sound;save();sndUI();if(S.sound)sfx.chime()};sndUI();
+document.addEventListener('pointerdown',e=>{USER=true;const b=e.target.closest('button,.camp,summary,select');if(!b||b.disabled||b.id==='snd'||b.closest('[data-star]')||b.classList.contains('qo')||b.classList.contains('opt')||b.id==='fc')return;
+ if(b.classList.contains('go')||b.classList.contains('red')||b.id==='qcheck')sfx.thunk();else if(b.closest('.seg,.step,.fld')||b.classList.contains('mini'))sfx.soft();else sfx.click()},true);
+
+/* ---------- RNG ---------- */
+function rng(seed){let h=1779033703^seed.length;for(let i=0;i<seed.length;i++){h=Math.imul(h^seed.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+const pick=(a,r=Math.random)=>a[Math.floor(r()*a.length)];
+const shuffle=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');const today=()=>dkey(new Date());
+const exno=()=>{const n=new Date();return Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(2026,11,1))/864e5)+1};
+
+/* ---------- topo background ---------- */
+function topo(){const s=$('#topo');if(!s)return;const w=800,h=1200;let p='';const peaks=[[620,180,1],[140,760,.8],[700,1050,.6]];
+for(const[cx,cy,k]of peaks){for(let r=30;r<420*k;r+=26){let d='';for(let a=0;a<=64;a++){const t=a/64*Math.PI*2,n=1+.13*Math.sin(t*3+r*.05)+.08*Math.sin(t*5+cx)+.05*Math.cos(t*7+r*.11);d+=(a?'L':'M')+(cx+Math.cos(t)*r*n*1.25).toFixed(1)+' '+(cy+Math.sin(t)*r*n).toFixed(1)}p+=`<path d="${d}Z" fill="none" stroke="var(--line)" stroke-width="${r%130<26?1.6:.8}"/>`}}
+s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.setAttribute('preserveAspectRatio','xMidYMin slice');s.innerHTML=p}
+
+/* ---------- mountain picture ---------- */
+function mountain(){const ys=[268,222,188,154,120,88];let t='';
+TIERS.forEach((x,i)=>{t+=`<line x1="328" x2="412" y1="${ys[i]}" y2="${ys[i]}" stroke="var(--line)" stroke-dasharray="3 4"/><circle cx="334" cy="${ys[i]}" r="4" fill="${tcol(i)}"/><text x="342" y="${ys[i]-4}" font-size="17" font-family="VT323" font-weight="600" fill="var(--ink)">${x[0]}</text><text x="342" y="${ys[i]+11}" font-size="15" font-family="VT323" fill="var(--ink2)">${fmt(x[1])} m</text>`});
+$('#mtn').innerHTML=`
+<path d="M0 290 L70 200 L110 230 L170 130 L215 175 L250 40 L330 290 Z" fill="var(--paper2)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M250 40 L330 290 L262 290 L238 160 Z" fill="var(--ink)" opacity=".16"/>
+<path d="M170 130 L215 175 L196 168 L184 186 Z" fill="var(--ink)" opacity=".14"/>
+<path d="M231 88 L250 40 L271 104 L259 94 L250 110 L242 92 Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<path d="M156 150 L170 130 L184 152 L174 146 L166 156 Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
+<g stroke="var(--ink)" stroke-width="1" opacity=".35">${[0,1,2,3,4,5,6].map(i=>`<path d="M${20+i*36} 290 l14 -22 l14 22" fill="var(--t1)"/>`).join('')}</g>
+<path class="route" d="M40 286 C80 268 120 270 142 248 S170 214 196 214 S232 196 224 170 S236 130 244 112 S250 70 250 46" fill="none" stroke="var(--red)" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M250 44 V14" stroke="var(--ink)" stroke-width="2.4"/><path class="flag" d="M251 14 L278 21 L251 28 Z" fill="var(--red)" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
+${[[142,248,1],[196,214,2],[224,170,3],[244,112,4]].map(([x,y,i])=>`<circle cx="${x}" cy="${y}" r="5.5" fill="${tcol(i)}" stroke="var(--ink)" stroke-width="1.6"/>`).join('')}
+${t}`}
+
+/* ---------- data prep ---------- */
+async function boot(){topo();mountain();banner();header();
+try{const r=await fetch('words.json');D=await r.json()}catch(e){$('#loading').textContent='Could not load the word list. Reload the page to try again.';return}
+W=D.words;ALL=Object.keys(W);
+for(const w of ALL){for(const t of W[w].t)(CL[t]=CL[t]||[]).push(w);for(const r of W[w].r)(RT[r]=RT[r]||[]).push(w)}
+for(const[a,b]of D.opposites){(OPP[a]=OPP[a]||[]).push(b);(OPP[b]=OPP[b]||[]).push(a)}
+const ks=Object.keys(CL);for(let i=0;i<ks.length;i++)for(let j=i+1;j<ks.length;j++){const x=CL[ks[i]].filter(w=>CL[ks[j]].includes(w));if(x.length>=2&&!(OPP[ks[i]]||[]).includes(ks[j]))CRUX.push([ks[i],ks[j],x])}
+$('#loading').remove();
+$('#gg').innerHTML='<option value="0">All groups</option><option value="-1">★ My difficult words</option>'+D.groups.map((g,i)=>`<option value="${i+1}">Group ${i+1}</option>`).join('');
+route();addEventListener('hashchange',route)}
+
+const inR=w=>W[w].g>=S.from&&W[w].g<=S.range;
+const short=k=>D.clusters[k];
+
+/* ---------- prompts ---------- */
+function mkPrompt(type,r){
+ for(let tries=0;tries<200;tries++){
+  if(type==='meaning'){const k=pick(Object.keys(CL),r);const v=CL[k];if(v.filter(inR).length<2)continue;
+   return{type,label:'Meaning',col:'var(--ice)',html:`A word meaning <em>${esc(short(k))}</em>`,sub:`${v.length} routes on the map`,valid:v,key:'m:'+k}}
+  if(type==='opposite'){const a=pick(Object.keys(OPP),r);const cues=(CL[a]||[]).filter(inR);if(!cues.length)continue;const cue=pick(cues,r);
+   const v=[...new Set(OPP[a].flatMap(b=>CL[b]||[]))].filter(w=>w!==cue);if(v.filter(inR).length<2)continue;
+   return{type,label:'Opposite',col:'var(--t4)',html:`The opposite of <em>${esc(cue)}</em>`,sub:`${esc(cue)}: ${esc(W[cue].d)}`,valid:v,key:'o:'+cue}}
+  if(type==='root'){const ok=Object.keys(RT).filter(k=>RT[k].length>=3&&RT[k].filter(inR).length>=1);if(!ok.length)return mkPrompt('meaning',r);const k=pick(ok,r);const[n,m]=D.roots[k];
+   return{type,label:'Root',col:'var(--t2)',html:`A word built on <em>${esc(n)}</em>`,sub:`Root meaning "${esc(m)}". ${RT[k].length} routes`,valid:RT[k],key:'r:'+k}}
+  if(type==='crux'){const ok=CRUX.filter(c=>c[2].some(inR));if(!ok.length)return mkPrompt('meaning',r);const[a,b,v]=pick(ok,r);
+   return{type,label:'Crux',col:'var(--red)',html:`A word that is both <em>${esc(a)}</em> and <em>${esc(b)}</em>`,sub:`${esc(short(a))} + ${esc(short(b))}. Only ${v.length} routes`,valid:v,key:'c:'+a+b}}
+ }return mkPrompt('meaning',r)}
+
+/* ---------- game state ---------- */
+let G=null;
+const QTYPE={SE:['Sentence equivalence','var(--t3)'],TC:['Text completion','var(--t4)'],CX:['In context','var(--t1)']};
+function posOf(w){return(W[w].p||'').split(/[\/ ]/)[0]}
+function rangePool(pos,ex){let p=ALL.filter(w=>inR(w)&&posOf(w)===pos&&!ex(w));if(p.length<8)p=ALL.filter(w=>W[w].g<=S.range&&posOf(w)===pos&&!ex(w));if(p.length<8)p=ALL.filter(w=>posOf(w)===pos&&!ex(w));return p}
+const RELC={"ease":["improve","pacify","decline","calm"],"improve":["ease","beneficial"],"pacify":["ease","calm","yielding"],"criticize":["insult","mock","disprove"],"insult":["criticize","mock","dislike"],"mock":["criticize","insult"],"deceive":["fake","secret"],"fake":["deceive","exaggerate"],"confusing":["secret","complex","puzzled"],"secret":["confusing","deceive","implied"],"complex":["confusing","ornate"],"hinder":["weaken","renounce","severe"],"weaken":["hinder","decline","worsen"],"worsen":["weaken","provoke"],"increase":["abundant","exaggerate","support"],"abundant":["increase","excessive"],"excessive":["abundant","wasteful","exaggerate"],"stubborn":["diligent","lasting"],"diligent":["stubborn","energetic","fussy"],"energetic":["diligent","happy","bold"],"happy":["energetic","friendly"],"lazy":["tired","reckless"],"tired":["lazy","boring","sad"],"boring":["trite","tired","plain"],"trite":["boring","old"],"arrogant":["rude","bold"],"rude":["arrogant","bold","hostile"],"hostile":["angry","dislike","harmful","rude"],"angry":["hostile","annoying"],"dislike":["hostile","insult"],"cautious":["wise","timid","reserved"],"wise":["cautious","learned","skilled"],"learned":["wise"],"lasting":["stubborn","old"],"unusual":["original"],"original":["unusual","new","bold"],"random":["fickle"],"fickle":["random","hesitant"],"hesitant":["fickle","doubt","timid"],"doubt":["hesitant"],"timid":["hesitant","humble","cautious"],"humble":["timid","flatter","reserved"],"flatter":["humble","yielding","praise"],"yielding":["flatter","pacify"],"support":["praise","increase","beneficial"],"praise":["support","flatter"],"ornate":["exaggerate","complex"],"exaggerate":["ornate","talkative","fake","increase","excessive"],"talkative":["exaggerate"],"terse":["reserved","plain"],"reserved":["terse","humble","cautious"],"plain":["severe","boring","terse"],"severe":["plain","hinder"],"proof":["convincing","clear"],"convincing":["proof","clear","relevant"],"clear":["convincing","obvious","proof"],"obvious":["clear"],"renounce":["avoid","hinder"],"avoid":["renounce"],"greedy":["stingy","wicked"],"stingy":["greedy","scarce"],"wasteful":["excessive"],"cause":["provoke"],"provoke":["cause","worsen"],"new":["naive","original"],"naive":["new"],"skilled":["wise"],"bold":["reckless","energetic","arrogant","rude","original"],"reckless":["bold","lazy"],"harmful":["hostile","wicked"],"wicked":["harmful","greedy"],"beneficial":["improve","support"],"calm":["pacify","ease"],"scarce":["stingy"],"disprove":["criticize"],"relevant":["convincing"],"implied":["secret"],"decline":["ease","weaken"],"puzzled":["confusing"],"fussy":["diligent"],"friendly":["happy"],"sad":["tired"],"old":["trite","lasting"],"annoying":["angry"]};
+let DUSE={};
+function lookScore(a,b){if(a===b)return 0;let p=0;while(p<a.length&&p<b.length&&a[p]===b[p])p++;let q=0;while(q<a.length&&q<b.length&&a[a.length-1-q]===b[b.length-1-q])q++;return Math.min(p,6)*2+Math.min(q,6)}
+function lookalike(w,cands){let best=null,bs=5;for(const c of cands){const sc=lookScore(w,c);if(sc>bs){bs=sc;best=c}}return best}
+const nearW=(x,w)=>x===w||W[x].t.some(t=>W[w].t.includes(t)||(RELC[t]||[]).some(b=>W[w].t.includes(b)));
+function orderPool(p,hard){return p.map(w=>[w,(DUSE[w]||0)*10000-(hard?W[w].a+Math.random()*3000:Math.random()*10000)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])}
+function buildQ(it){const ans=it.a,tagsOf=w=>W[w].t,hard=S.sdiff!=='standard';const near=(w,a)=>{if(w===a)return true;const at=tagsOf(a),ex=at.concat(at.flatMap(t=>RELC[t]||[]));return tagsOf(w).some(t=>ex.includes(t))};
+ const bad=w=>ans.some(a=>near(w,a));const use=o=>{o.forEach(w=>DUSE[w]=(DUSE[w]||0)+1);return o};
+ if(it.t==='SE'){const pos=posOf(ans[0]),o=ans.slice();
+  let trap=[];const opp=[...new Set(tagsOf(ans[0]).flatMap(t=>OPP[t]||[]))];
+  for(const c of shuffle(opp)){const m=(CL[c]||[]).filter(w=>inR(w)&&posOf(w)===pos&&!bad(w));if(m.length>=2){trap=orderPool(m,hard).slice(0,2);break}}
+  if(trap.length<2){for(const c of shuffle(Object.keys(CL))){const m=CL[c].filter(w=>inR(w)&&posOf(w)===pos&&!bad(w));if(m.length>=2){trap=orderPool(m,hard).slice(0,2);break}}}
+  o.push(...trap);const pool=rangePool(pos,bad);if(hard){const lk=lookalike(ans[0],pool.filter(w=>!o.includes(w)))||lookalike(ans[1],pool.filter(w=>!o.includes(w)));if(lk)o.push(lk)}
+  for(const w of orderPool(pool,hard))if(o.length<6&&!o.includes(w))o.push(w);
+  return{kind:'SE',ans,cols:[shuffle(use(o))]}}
+ const cols=ans.map((a,bi)=>{const pos=posOf(a),o=[a],n=ans.length===1?5:3,pool=rangePool(pos,bad).filter(w=>!ans.includes(w));
+  const opp=tagsOf(a).flatMap(t=>(OPP[t]||[]).flatMap(c=>CL[c]||[])).filter(w=>inR(w)&&posOf(w)===pos&&!bad(w));if(opp.length)o.push(orderPool(opp,hard)[0]);
+  if(hard){const lk=lookalike(a,pool.filter(w=>!o.includes(w)));if(lk&&o.length<n)o.push(lk)}
+  for(const w of orderPool(pool,hard))if(o.length<n&&!o.includes(w))o.push(w);return shuffle(use(o))});
+ return{kind:'TC',ans,cols}}
+function qLeg(it){const[label,col]=QTYPE[it.t];let k=0;const nb=it.s.split('____').length-1;const roman=['i','ii','iii'];
+ const html=esc(it.s).replace(/____([,.;:!?]*)/g,(m,pu)=>`<span style="white-space:nowrap"><span class="blank" data-b="${k}">${nb>1?'('+roman[k++]+')':(k++,'&nbsp;')}</span>${pu}</span>`);
+ return{q:true,it,label,col,html,valid:it.a,key:'q:'+it.s}}
+function startSet(){const r=Math.random,len=S.slen,type=S.stype,hard=S.sdiff!=='standard';DUSE={};
+ const rank=arr=>hard?arr.map(q=>[q,q.a.reduce((t,a)=>t+W[a].a,0)/q.a.length+Math.random()*2500]).sort((x,y)=>y[1]-x[1]).map(x=>x[0]):shuffle(arr);
+ const qs=D.qs.filter(q=>q.a.every(inR));const se=rank(qs.filter(q=>q.t==='SE')),tc=rank(qs.filter(q=>q.t==='TC')),cx=rank(ALL.filter(w=>inR(w)&&W[w].x).map(w=>({t:'CX',s:blankOf(w),a:[w]})));const legs=[],seen=new Set(),usedA=new Set();
+ const take=arr=>{while(arr.length){const it=arr.shift();if(it.a.some(a=>usedA.has(a)))continue;it.a.forEach(a=>usedA.add(a));return it}return null};
+ const wordTypes=['meaning','opposite','root','meaning','crux'];let wi=0;
+ const word=()=>{let p,n=0;do{p=mkPrompt(wordTypes[wi%5],r)}while(seen.has(p.key)&&n++<40);wi++;seen.add(p.key);return p};
+ for(let k=0;k<len;k++){let want=type==='mixed'?['se','tc','cx'][k%3]:type;let it=null;
+  if(want==='se')it=take(se);if(want==='tc')it=take(tc);if(want==='cx')it=take(cx);
+  if(want!=='word'&&!it&&type==='mixed')it=take(se)||take(tc)||take(cx);
+  if(it)legs.push(qLeg(it));else if(want==='word')legs.push(word())}
+ if(!legs.length){$('#setmsg').textContent='No questions of that type in this group range yet. Widen the groups or pick another type.';return}
+ $('#setmsg').textContent='';
+ G={mode:'set',legs,i:0,res:[],total:0,rlen:legs.length*7000,stype:type};goto('play');routeInit();leg()}
+function startDaily(){const d=today(),r=rng('summit'+d+'|'+S.range);const types=['meaning','opposite','root','meaning','crux'];const legs=[],seen=new Set();
+ for(const t of types){let p;do{p=mkPrompt(t,r)}while(seen.has(p.key));seen.add(p.key);legs.push(p)}
+ G={mode:'daily',legs,i:0,res:[],total:0};goto('play');routeInit();leg()}
+function startFree(){G={mode:'free',legs:[],i:0,res:[],total:0,seen:new Set()};nextFree();goto('play');routeInit();leg()}
+function nextFree(){const t=pick(['meaning','meaning','opposite','root','crux']);let p,n=0;do{p=mkPrompt(t)}while(G.seen.has(p.key)&&n++<30);G.seen.add(p.key);G.legs.push(p)}
+
+function hud(){const P=G.legs[G.i];
+ $('#pips').innerHTML=G.mode==='set'?G.legs.map((_,k)=>`<i class="pip ${k<G.i?'done':k===G.i?'cur':''}"></i>`).join(''):`<span class="chip" style="color:var(--ink)">Leg ${G.i+1}</span>`;
+ const n=G.miss||0;$('#ropes').textContent=P.q?'One attempt':n?`${n} off-route guess${n===1?'':'es'}`:'Unlimited guesses';
+ $('#tot').textContent=fmt(G.total)+' m'}
+
+const RL=()=>G.rlen||RLEN;const RLEN=35000,RPATH='M60 398 C150 404 252 386 240 350 S70 326 72 290 S238 262 232 224 S62 196 72 156 S238 130 220 94 S146 66 150 32';
+const ZONES=[['Base camp',420],['The woods',350],['The ridge',290],['The glacier',222],['The icefall',156],['The summit',92]];
+const zoneAt=y=>{let z=0;ZONES.forEach((q,k)=>{if(y<q[1])z=k});return z};
+function routeInit(){G.shown=0;G.peak=0;G.marks=[];drawRoute()}
+function drawRoute(){const sv=$('#rsvg');if(!sv)return;const r=rng('route'+(G.peak||0));let t='';
+ const tri=(x,y,w,h,f)=>`<path d="M${x-w/2} ${y} L${x} ${y-h} L${x+w/2} ${y}Z" fill="${f}" stroke="#2b2118" stroke-width="1.4"/>`;
+ // zone art
+ let z0=`<path d="M0 420 L0 372 Q60 352 130 366 T300 360 L300 420Z" fill="#8fbf6a" stroke="#2b2118" stroke-width="1.6"/><path d="M20 420 Q40 396 22 380 T40 352" fill="none" stroke="#5b9ac0" stroke-width="5"/>${tri(110,392,16,12,'#f3e6c6')}${tri(128,396,14,10,'#b8322b')}`;
+ let z1='';for(let k=0;k<16;k++){const x=20+r()*260,y=300+r()*52;z1+=tri(x,y,12,18,k%3?'#4d7a3a':'#3f6b3a')}
+ let z2='';for(let k=0;k<9;k++){const x=20+r()*260,y=232+r()*52;z2+=tri(x,y,26,20,'#a0754a')}
+ let z3='';for(let k=0;k<7;k++){const x=30+r()*240,y=170+r()*44;z3+=`<ellipse cx="${x}" cy="${y}" rx="${16+r()*16}" ry="${6+r()*4}" fill="#cfe6ee" stroke="#2f7f95" stroke-width="1.4"/>`}
+ let z4='';for(let k=0;k<6;k++){const x=30+r()*240,y=104+r()*44;z4+=`<path d="M${x} ${y} l6 -6 l5 7 l6 -8 l5 6" fill="none" stroke="#5b4b8a" stroke-width="2"/>`}
+ let z5=`<path d="M70 92 L150 14 L230 92Z" fill="#dfe8ec" stroke="#2b2118" stroke-width="2"/><path d="M150 14 L230 92 L170 92Z" fill="#b9c8cf"/><path d="M118 46 L150 14 L182 46 L166 40 L150 52 L136 40Z" fill="#fff" stroke="#2b2118" stroke-width="1.4"/>`;
+ const zs=[z0,z1,z2,z3,z4,z5];
+ sv.innerHTML=`<defs><pattern id="hat" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#2b2118" stroke-opacity=".07"/></pattern></defs><rect width="300" height="420" fill="url(#hat)"/>
+ ${zs.map((g,k)=>`<g class="zg" data-z="${k}">${g}</g>`).join('')}
+ ${ZONES.map((q,k)=>`<text class="zl" x="${k%2?18:282}" y="${q[1]-8}" text-anchor="${k%2?'start':'end'}">${q[0].toUpperCase()}</text>`).join('')}
+ <path d="${RPATH}" fill="none" stroke="#2b2118" stroke-width="2.4" stroke-dasharray="3 6" opacity=".55"/>
+ <path id="rprog" d="${RPATH}" fill="none" stroke="#b8322b" stroke-width="6" stroke-linecap="round"/>
+ <g id="rmarks"></g>
+ <path d="M150 32 V6" stroke="#2b2118" stroke-width="2"/><path d="M151 6 l16 5 l-16 5z" fill="${(G.peak||0)?'var(--gold)':'#b8322b'}" stroke="#2b2118" stroke-width="1.2"/>
+ <g id="climber" shape-rendering="crispEdges"><rect x="-4" y="-17" width="8" height="3" fill="#b8322b"/><rect x="-3" y="-14" width="6" height="4" fill="#f1c27d"/><rect x="-5" y="-10" width="10" height="6" fill="#22344f"/><rect x="-7" y="-10" width="3" height="6" fill="#6b4428"/><rect x="-4" y="-4" width="3" height="4" fill="#2b2118"/><rect x="1" y="-4" width="3" height="4" fill="#2b2118"/><rect x="5" y="-16" width="2" height="12" fill="#8a8f94"/><rect x="5" y="-17" width="5" height="2" fill="#8a8f94"/></g>`;
+ const pp=$('#rprog');G.L=pp.getTotalLength();pp.style.strokeDasharray=G.L;placeRoute(G.shown%RL()/RL(),0,true)}
+function placeRoute(f,hop,quiet){const pp=$('#rprog');if(!pp)return;f=Math.max(0,Math.min(1,f));pp.style.strokeDashoffset=G.L*(1-f);
+ const pt=pp.getPointAtLength(G.L*f);$('#climber').setAttribute('transform',`translate(${pt.x.toFixed(1)} ${(pt.y-hop).toFixed(1)})`);
+ const z=zoneAt(pt.y);$$('#rsvg .zg').forEach(g=>g.classList.toggle('on',+g.dataset.z<=z));
+ const zn=(G.peak?'Peak '+(G.peak+1)+' · ':'')+ZONES[z][0];const el=$('#rzone');if(el.textContent!==zn){el.textContent=zn;if(!quiet){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');sfx.stamp()}}
+ return pt}
+function routeHead(){$('#rleg').textContent=G.mode==='set'?`Leg ${G.i+1} of ${G.legs.length}`:`Leg ${G.i+1}`;$('#rtot').textContent=fmt(G.shown||0)+' m'}
+function moveRoute(target,gain){const from=G.shown,t0=performance.now(),D=1100;let lastTick=0;
+ const capT=G.mode==='set'?Math.min(target,RL()):target;
+ const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3)+Math.sin(k*Math.PI)*.04;let cur=from+(capT-from)*e;
+  const pk=Math.floor(Math.min(cur,capT-1e-6)/RLEN);if(G.mode==='free'&&pk>(G.peak||0)){G.peak=pk;G.shown=pk*RLEN;drawRoute();const m=$('#rzone');m.textContent='Peak '+pk+' conquered';burst(true)}
+  const f=G.mode==='set'?cur/RL():(cur-(G.peak||0)*RLEN)/RLEN;const hop=k<1?Math.abs(Math.sin(k*Math.PI*5))*7*(1-k):0;
+  const pt=placeRoute(f,hop);$('#rtot').textContent=fmt(from+(target-from)*Math.min(1,e))+' m';
+  if(t-lastTick>90&&k<.9){sfx.tick();lastTick=t}
+  if(k<1)requestAnimationFrame(step);else{G.shown=target;$('#rtot').textContent=fmt(target)+' m';
+   G.marks.push([pt.x,pt.y,G.i+1]);$('#rmarks').innerHTML=G.marks.filter(m=>m).map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="7" fill="#f3e6c6" stroke="#2b2118" stroke-width="1.6"/><text class="lmk" x="${x}" y="${y+4}" text-anchor="middle" fill="#2b2118">${n}</text>`).join('');
+   const ft=document.createElementNS('http://www.w3.org/2000/svg','text');ft.setAttribute('class','floatm');ft.setAttribute('x',pt.x+12);ft.setAttribute('y',pt.y-10);ft.textContent='+'+fmt(gain)+' m';$('#rsvg').appendChild(ft);setTimeout(()=>ft.remove(),1500)}};
+ requestAnimationFrame(step)}
+function setAlt(){}
+function leg(){const P=G.legs[G.i];G.hint=false;G.done=false;G.miss=0;hud();
+ routeHead();
+ const pr=$('#prompt');pr.classList.remove('in');void pr.offsetWidth;pr.classList.add('in');
+ if(P.q)return qRender(P,pr);
+ pr.innerHTML=`<span class="ptype" style="background:${P.col}">${P.label}</span><h2>${P.html}</h2><p class="sub">${P.sub}</p>`;
+ $('#reveal').innerHTML='';$('#msg').textContent='';$('#msg').className='msg';
+ $('#gform').style.display='';$('#tools').style.display='';$('#hint').disabled=false;$('#endnow').style.display=G.mode==='free'?'':'none';
+ const gi=$('#gin');gi.value='';gi.disabled=false;setTimeout(()=>gi.focus({preventScroll:true}),350)}
+
+const clean=s=>s.toLowerCase().replace(/[^a-z]/g,'');
+function lev(a,b){if(Math.abs(a.length-b.length)>1)return 9;const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j<=b.length;j++)m[i][j]=i?Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j}return m[a.length][b.length]}
+function find(v,pref){const c=clean(v);if(!c)return null;const ex=ALL.find(w=>clean(w)===c);if(ex)return[ex,false];
+ if(c.length>=5){const pool=pref.concat(ALL);for(const w of pool)if(lev(clean(w),c)<=1)return[w,true]}return null}
+
+$('#gform').onsubmit=e=>{e.preventDefault();if(!G||G.done)return;const P=G.legs[G.i],v=$('#gin').value;if(!v.trim())return;
+ const f=find(v,P.valid);
+ if(f&&P.valid.includes(f[0]))return win(f[0],f[1]);
+ const gi=$('#gin');gi.classList.remove('bad');void gi.offsetWidth;gi.classList.add('bad');sfx.bad();
+ const m=$('#msg');m.className='msg err';
+ if(f){m.innerHTML=`Off route. <b>${esc(f[0])}</b> means ${esc(W[f[0]].d)}.`}else m.textContent=`"${v.trim()}" isn't on the GregMat map.`;
+ gi.value='';G.miss=(G.miss||0)+1;hud()};
+$('#hint').onclick=()=>{if(!G||G.done||G.hint)return;const P=G.legs[G.i];const c=shuffle(P.valid.filter(inR).length?P.valid.filter(inR):P.valid)[0];G.hint=true;$('#hint').disabled=true;
+ const m=$('#msg');m.className='msg';m.innerHTML=`Cairn: a ${c.replace(/[^a-z]/gi,'').length}-letter word starting with <b>${esc(c[0].toUpperCase())}</b> that means "${esc(W[c].d)}". Any route now scores half.`};
+$('#endnow').onclick=()=>{if(G&&!G.done)summary()};
+$('#giveup').onclick=()=>{if(!G||G.done)return;lose()};
+
+function markKnown(w,quiet){if(!W[w])return;S.seen[w]=1;if(!S.known[w]){S.known[w]=1;if(!quiet)setTimeout(sfx.learn,350)}save()}
+function markSeen(w){if(W[w]&&!S.seen[w]){S.seen[w]=1;save()}}
+function win(w,fuzzy){markKnown(w,true);const P=G.legs[G.i];G.done=true;const a=W[w].a,sc=Math.round(a*(G.hint?.5:1)),ti=tierI(a);
+ G.total+=sc;G.res.push({p:P,w,a:sc,ti});$('#gin').disabled=true;$('#gform').style.display='none';$('#tools').style.display='none';
+ $('#msg').className='msg';$('#msg').textContent=fuzzy?`Close enough: spelled ${w}.`:'';
+ setTimeout(()=>moveRoute(G.total,sc),250);
+ reveal(w,sc,ti);hud();
+ let n=0;const t0=performance.now(),el=$('#cnt');const step=t=>{const k=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-k,3);el.textContent=fmt(sc*e)+' m';if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+ setTimeout(()=>{sfx.stamp();$('#sheet').classList.remove('shake');void $('#sheet').offsetWidth;$('#sheet').classList.add('shake');sfx.ok(ti);if(ti>=4)burst(ti===5)},1000)}
+function lose(){const P=G.legs[G.i];G.done=true;G.res.push({p:P,w:null,a:0,ti:-1});$('#gform').style.display='none';$('#tools').style.display='none';
+ reveal(null,0,-1);hud();G.marks.push(null)}
+
+function exHTML(w){const x=W[w].x;if(!x)return'';const i=x.toLowerCase().indexOf(w.toLowerCase());return i<0?esc(x):esc(x.slice(0,i))+'<b>'+esc(x.slice(i,i+w.length))+'</b>'+esc(x.slice(i+w.length))}
+function blankOf(w){const x=W[w].x||'';const re=new RegExp('(^|[^A-Za-z-])('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![A-Za-z-])','i');return x.replace(re,'$1____')}
+function wordBlock(w){const e=W[w];return`<p class="def">${esc(e.d)}</p>${e.x?`<p class="exs">${exHTML(w)}</p>`:''}
+ <div class="meta"><span class="chip" style="color:var(--ink2)">${esc(e.p)}</span><span class="chip" style="color:var(--ink2)">Group ${e.g}</span>${e.r.map(r=>`<span class="chip" style="color:var(--t2)">${esc(D.roots[r][0])}: ${esc(D.roots[r][1])}</span>`).join('')}</div>
+ ${e.e?`<div class="ety">${esc(e.e)}</div>`:''}${e.n?`<div class="note">Your note: ${esc(e.n)}</div>`:''}<button class="star ${S.hard[w]?'on':''}" data-star="${esc(w)}">${S.hard[w]?'★ On difficult list':'☆ Add to difficult'}</button>`}
+function qRender(P,pr){$('#reveal').innerHTML='';$('#msg').textContent='';$('#gform').style.display='none';$('#tools').style.display='none';
+ const Q=P.built=P.built||buildQ(P.it),roman=['i','ii','iii'];const sel=Q.cols.map(()=>[]);
+ const inst=Q.kind==='SE'?'Select the two answer choices that each complete the sentence and produce sentences alike in meaning.':Q.ans.length===1?'Select one entry for the blank.':'Select one entry for each blank.';
+ const optsHTML=Q.kind==='SE'?`<div class="qopts se">${Q.cols[0].map(o=>`<button class="qo" data-c="0" data-w="${esc(o)}" aria-pressed="false">${esc(o)}</button>`).join('')}</div>`
+  :`<div class="qopts ${Q.ans.length>1?'tc2':''}" style="--n:${Q.ans.length}">${Q.cols.map((c,ci)=>`<div class="qcol">${Q.ans.length>1?`<h4>Blank (${roman[ci]})</h4>`:''}${c.map(o=>`<button class="qo" data-c="${ci}" data-w="${esc(o)}" aria-pressed="false">${esc(o)}</button>`).join('')}</div>`).join('')}</div>`;
+ pr.innerHTML=`<span class="ptype" style="background:${P.col}">${P.label}</span><h2>${P.html}</h2><p class="qinst">${inst}</p>${optsHTML}<div class="row" style="margin-top:16px"><button class="btn red" id="qcheck" disabled>Check</button></div>`;
+ const need=Q.kind==='SE'?[2]:Q.cols.map(()=>1);
+ const upd=()=>{$('#qcheck').disabled=!sel.every((x,ci)=>x.length===need[ci]);
+  if(Q.kind==='TC')sel.forEach((x,ci)=>{const b=pr.querySelector(`.blank[data-b="${ci}"]`);if(b){b.textContent=x[0]||(Q.ans.length>1?'('+roman[ci]+')':' ');b.classList.toggle('fill',!!x[0])}})};
+ $$('#prompt .qo').forEach(b=>b.onclick=()=>{if(G.done)return;const ci=+b.dataset.c,w=b.dataset.w,x=sel[ci];sfx.tick();
+  if(x.includes(w))x.splice(x.indexOf(w),1);else{x.push(w);if(x.length>need[ci]){const old=x.shift();const ob=pr.querySelector(`.qo[data-c="${ci}"][data-w="${CSS.escape(old)}"]`);if(ob)ob.setAttribute('aria-pressed','false')}}
+  b.setAttribute('aria-pressed',String(x.includes(w)));upd()});
+ $('#qcheck').onclick=()=>{if(G.done)return;G.done=true;const ok=Q.kind==='SE'?Q.ans.every(a=>sel[0].includes(a)):Q.ans.every((a,ci)=>sel[ci][0]===a);
+  $$('#prompt .qo').forEach(b=>{const ci=+b.dataset.c,w=b.dataset.w,isA=Q.kind==='SE'?Q.ans.includes(w):Q.ans[ci]===w,picked=sel[ci].includes(w);b.disabled=true;
+   if(isA&&picked)b.classList.add('ok');else if(picked)b.classList.add('no');else if(isA)b.classList.add('miss')});
+  $('#qcheck').remove();
+  const v=Math.round(Q.ans.reduce((t,a)=>t+W[a].a,0)/Q.ans.length),gain=ok?v:0;G.total+=gain;
+  G.res.push({p:P,w:Q.ans.join(' / '),a:gain,ti:ok?tierI(v):-1,q:true,v});hud();
+  Q.ans.forEach(a=>markSeen(a));if(ok){Q.ans.forEach(a=>markKnown(a,true));setTimeout(()=>moveRoute(G.total,gain),200);setTimeout(()=>{sfx.stamp();sfx.ok(tierI(v));if(tierI(v)>=4)burst(tierI(v)===5)},900)}
+  else{sfx.bad();Q.ans.forEach(a=>{S.crev[a]=S.crev[a]||{n:0}});save()}
+  qReveal(P,Q,sel,ok,gain)}}
+function qReveal(P,Q,sel,ok,gain){const last=G.mode==='set'&&G.i===G.legs.length-1;let k=0;
+ const full=esc(P.it.s).replace(/____/g,()=>{const a=Q.kind==='SE'?Q.ans.join(' / '):Q.ans[k++];return`<b style="color:var(--red)">${esc(a)}</b>`});
+ const wrong=[...new Set(sel.flat().filter(w=>!(Q.kind==='SE'?Q.ans.includes(w):Q.ans.includes(w))))];
+ const others=Q.cols.flat().filter(w=>!Q.ans.includes(w)&&!wrong.includes(w));
+ $('#reveal').innerHTML=`<div class="revcard"><div class="res-top"><div><div class="res-word" style="color:${ok?'var(--ink)':'var(--red)'}">${ok?'Correct':'Slipped'}</div><p class="muted" style="margin:8px 0 0">${ok?(Q.kind==='SE'?'Both words give the sentence the same meaning.':P.it.t==='CX'?'Right word, right context.':'Every blank fits the logic of the sentence.'):'No altitude on this leg. The answer words went to the crevasse.'}</p></div><div style="text-align:right"><div class="altnum" id="cnt">${ok?'0':'0'} m</div>${ok?`<div style="margin-top:12px"><span class="stamp" style="color:${tcol(tierI(gain))}">${TIERS[tierI(gain)][0]}</span></div>`:''}</div></div>
+ <p class="def" style="font-size:20px">${full}</p>
+ ${Q.ans.map(a=>`<div style="margin-top:14px"><div class="res-word" style="font-size:26px">${esc(a)}</div>${wordBlock(a)}</div>`).join('')}
+ <div style="margin:18px 0 4px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn red" id="nx">${last?'See the summit log':'Next leg'}</button></div></div>
+ <div class="routes"><h3>The other choices</h3>${wrong.concat(others).map(v=>`<div class="rt ${wrong.includes(v)?'you':''}" data-w="${esc(v)}"><span class="dot" style="color:${tcol(tierI(W[v].a))}"></span><div><b>${esc(v)}${wrong.includes(v)?' (your pick)':''}</b><span class="d">${esc(W[v].d)}</span></div><span class="num muted" style="font-size:18px">Group ${W[v].g}</span><span></span></div>`).join('')}</div>`;
+ if(ok){const t0=performance.now(),el=$('#cnt');const st=t=>{const kk=Math.min(1,(t-t0)/1300);el.textContent=fmt(gain*(1-Math.pow(1-kk,3)))+' m';if(kk<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+ $('#nx').onclick=()=>{if(last)return summary();G.i++;if(G.mode==='free')nextFree();leg();$('#sheet').scrollIntoView({behavior:'smooth'})};
+ $$('#reveal .rt').forEach(r=>r.onclick=()=>{const v=r.dataset.w;const d=r.querySelector('.d');d.innerHTML=d.dataset.open?esc(W[v].d):wordBlock(v);d.dataset.open=d.dataset.open?'':'1'});
+ setTimeout(()=>{const n=$('#nx');if(n)n.focus({preventScroll:true})},400)}
+function reveal(w,sc,ti){const P=G.legs[G.i];
+ const top=w?`<div class="res-top"><div><div class="res-word">${esc(w)}</div></div><div style="text-align:right"><div class="altnum" id="cnt">0 m</div><div style="margin-top:12px"><span class="stamp" style="color:${tcol(ti)}">${TIERS[ti][0]}${G.hint?' (cairn)':''}</span></div></div></div>${wordBlock(w)}`
+ :`<div class="res-top"><div><div class="res-word" style="color:var(--red)">Turned back</div><p class="muted" style="margin:8px 0 0">No altitude on this leg. Study the routes below; tap + to send words to the crevasse.</p></div></div>`;
+ const vs=P.valid.slice().sort((a,b)=>W[b].a-W[a].a);
+ const last=G.mode==='set'&&G.i===G.legs.length-1;
+ $('#reveal').innerHTML=`<div class="revcard">${top}
+ <div style="margin:18px 0 4px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn red" id="nx">${last?'See the summit log':'Next leg'}</button>${G.mode==='free'?'<button class="btn" id="endc">End climb and log it</button>':''}</div></div>
+ <div class="routes"><h3>Every route, highest first</h3>${vs.map(v=>{const t=tierI(W[v].a);return`<div class="rt ${v===w?'you':''} ${inR(v)?'':'out'}" data-w="${esc(v)}"><span class="dot" style="color:${tcol(t)}"></span><div><b>${esc(v)}</b><span class="d">${esc(W[v].d)}</span></div><span class="num muted" style="font-size:18px">${fmt(W[v].a)} m</span><button class="save ${S.crev[v]?'on':''}" data-s="${esc(v)}" aria-label="Send ${esc(v)} to the crevasse">${S.crev[v]?'Saved':'+'}</button></div>`}).join('')}</div>`;
+ if($('#endc'))$('#endc').onclick=summary;
+ $('#nx').onclick=()=>{if(last)return summary();G.i++;if(G.mode==='free')nextFree();leg();$('#sheet').scrollIntoView({behavior:'smooth'})};
+ $$('#reveal .save').forEach(b=>b.onclick=e=>{e.stopPropagation();const v=b.dataset.s;if(S.crev[v])delete S.crev[v];else S.crev[v]={n:0};save();b.classList.toggle('on');b.textContent=S.crev[v]?'Saved':'+'});
+ $$('#reveal .rt').forEach(r=>r.onclick=()=>{const v=r.dataset.w;const d=r.querySelector('.d');d.innerHTML=d.dataset.open?esc(W[v].d):wordBlock(v);d.dataset.open=d.dataset.open?'':'1'});
+ setTimeout(()=>{const n=$('#nx');if(n)n.focus({preventScroll:true})},w?1500:50)}
+
+const FIELDS={casual:{n:'Casual',m:-.5,sd:.4,tb:.15,pq:.55,txt:'Casual climbers reach for common words, turn back about 1 time in 7, and get about 55% of GRE questions right.'},
+ seasoned:{n:'Seasoned',m:.6,sd:.5,tb:.06,pq:.75,txt:'Seasoned climbers know the list well, lean toward rarer words, rarely turn back, and get about 75% of GRE questions right.'},
+ elite:{n:'Elite',m:1.4,sd:.4,tb:.02,pq:.9,txt:'Elite climbers hunt for the rarest route on almost every prompt and get about 90% of GRE questions right.'}};
+function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function simulate(res,lv){const F=FIELDS[lv]||FIELDS.seasoned,N=2000,out=[];const legs=res.map(x=>x.q?{q:x.v}:x.p.valid.map(w=>W[w].a));
+ for(let n=0;n<N;n++){const k=Math.max(-1.2,Math.min(2.2,F.m+F.sd*gauss())),tb=Math.max(.01,Math.min(.25,F.tb-.03*(k-F.m)));let t=0;
+  for(const as of legs){if(as.q!=null){const pq=Math.max(.2,Math.min(.98,F.pq+.08*(k-F.m)));if(Math.random()<pq)t+=as.q;continue}if(Math.random()<tb)continue;let tot=0;const wt=[];for(const a of as){const w=Math.exp(k*(a-4400)/2500);wt.push(w);tot+=w}let r=Math.random()*tot,q=0;while(q<as.length-1&&(r-=wt[q])>0)q++;t+=as[q]}
+  out.push(t)}
+ const mean=out.reduce((a,b)=>a+b,0)/N,sd=Math.sqrt(out.reduce((a,b)=>a+(b-mean)**2,0)/N)||1;
+ const below=out.filter(t=>t<G.total).length+out.filter(t=>t===G.total).length/2;return{out,mean,sd,pct:below/N*100,N,F}}
+function bellHTML(S2){const{out,mean,sd,pct}=S2,you=G.total,z=(you-mean)/sd;
+ const lo=Math.max(0,Math.min(mean-3.5*sd,you-.5*sd)),hi=Math.max(mean+3.5*sd,you+.5*sd),Wd=600,H=200,b=30;
+ const X=v=>(v-lo)/(hi-lo)*Wd,bins=30,cnt=new Array(bins).fill(0);for(const t of out){const i=Math.min(bins-1,Math.max(0,Math.floor((t-lo)/(hi-lo)*bins)));cnt[i]++}
+ const bw=(hi-lo)/bins,pdf=v=>Math.exp(-(((v-mean)/sd)**2)/2)/(sd*Math.sqrt(2*Math.PI)),peak=Math.max(pdf(mean)*out.length*bw,...cnt),Y=c=>H-b-c/peak*(H-b-16);
+ let bars='';cnt.forEach((c,i)=>{const x=X(lo+i*bw);bars+=`<rect x="${x.toFixed(1)}" y="${Y(c).toFixed(1)}" width="${(Wd/bins-2).toFixed(1)}" height="${(H-b-Y(c)).toFixed(1)}" fill="var(--ice)" opacity=".28"/>`});
+ let d='',shade='';for(let k=0;k<=120;k++){const v=lo+(hi-lo)*k/120,y=Y(pdf(v)*out.length*bw);d+=(k?'L':'M')+X(v).toFixed(1)+' '+y.toFixed(1);if(v<=you)shade+=(shade?'L':'M')+X(v).toFixed(1)+' '+y.toFixed(1)}
+ if(shade)shade+=`L${X(Math.min(you,hi)).toFixed(1)} ${H-b}L${X(lo)} ${H-b}Z`;
+ const sdTicks=[-2,-1,0,1,2].map(k=>{const v=mean+k*sd;if(v<lo||v>hi)return'';return`<line x1="${X(v)}" x2="${X(v)}" y1="${H-b}" y2="${H-b+6}" stroke="var(--ink)"/><text x="${X(v)}" y="${H-8}" text-anchor="middle" font-size="17" font-family="VT323" fill="var(--ink2)">${k===0?'mean':(k>0?'+':'')+k+'σ'}</text>`}).join('');
+ const yx=X(you);const verdict=z>=2?'Way out on the far ridge':z>=1?'Well above the pack':z>=0.25?'Above the typical climber':z>-0.25?'Right in the middle of the pack':z>-1?'A little below the pack':'Below the pack this time';
+ return`<div class="bell"><div class="fld" role="group" aria-label="Compare against">${Object.keys(FIELDS).map(k=>`<button data-f="${k}" aria-pressed="${FIELDS[k]===S2.F}">${FIELDS[k].n}</button>`).join('')}</div><h3>${verdict}</h3><p class="muted" style="margin:0;font-size:18px">2,000 simulated ${S2.F.n.toLowerCase()} climbers played these exact ${G.res.length} prompt${G.res.length===1?'':'s'}. ${S2.F.txt} The shaded area is everyone you beat.</p>
+ <svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Bell curve of simulated scores with your score marked">${bars}${shade?`<path d="${shade}" fill="var(--red)" opacity=".18"/>`:''}<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2.4"/>
+ <line x1="0" x2="${Wd}" y1="${H-b}" y2="${H-b}" stroke="var(--ink)" stroke-width="1.5"/>${sdTicks}
+ <line x1="${yx}" x2="${yx}" y1="10" y2="${H-b}" stroke="var(--red)" stroke-width="3"/><path d="M${yx+1} 10 l16 5 l-16 5z" fill="var(--red)" stroke="var(--ink)" stroke-width="1.2"/></svg>
+ <div class="k"><div><b>${fmt(you)} m</b><small>Your climb</small></div><div><b>${fmt(mean)} m</b><small>Simulated mean (± ${fmt(sd)} m)</small></div><div><b>${pct.toFixed(0)}%</b><small>Simulated runs you beat</small></div><div><b>${z>=0?'+':''}${z.toFixed(2)}σ</b><small>Your distance from the mean, in standard deviations</small></div></div>
+ <p class="muted" style="margin:10px 0 0;font-size:18px">σ (sigma) is one standard deviation: roughly how far a typical run lands from the average. About 68% of runs fall within 1σ of the mean and about 95% within 2σ, so +2σ means you beat roughly 97 in 100.</p></div>`}
+function summary(){const d=today();S.total+=G.total;if(G.total>S.best)S.best=G.total;
+ const first=true;if(G.mode==='set'){S.sets=(S.sets||0)+1;S.last=G.res.map(x=>x.ti)}save();header();
+ const sq=['🟫','🟩','🟧','🟦','🟪','🟥'];
+ const share=`${S.name?S.name+' · ':''}Summit ${G.mode==='set'?'practice set, groups '+S.from+'–'+S.range:'free climb'}: ${fmt(G.total)} m\n${G.res.map(x=>x.ti<0?'⬛':sq[x.ti]).join('')}\nGRE vocab expedition`;
+ const ev=(G.total/MAXA).toFixed(1);
+ $('#s-sum').innerHTML=`<h2>${G.mode==='set'?'Practice set log':'Free climb log'}</h2>
+ <div class="big" id="bigc">0 m</div><p class="muted" style="margin:0">That's ${ev} Everests stacked. ${G.res.some(x=>x.q)?`${G.res.filter(x=>x.q&&x.ti>=0).length} of ${G.res.filter(x=>x.q).length} GRE questions right.`:''}</p>
+ <div class="legs">${G.res.map((x,k)=>`<div class="leg" style="animation-delay:${.15*k}s"><div><small>${x.p.label}</small>${x.q?esc(x.p.it.s.length>90?x.p.it.s.slice(0,88)+'…':x.p.it.s):x.p.html.replace(/<\/?em>/g,'')}</div><b>${x.w?esc(x.w):'—'}</b><span class="chip" style="color:${x.ti<0?'var(--ink2)':tcol(x.ti)}">${x.ti<0?(x.q?'Missed':'No route'):TIERS[x.ti][0]} · ${fmt(x.a)} m</span></div>`).join('')}</div>
+ <div id="bellwrap">${G.res.length?bellHTML(simulate(G.res,S.field)):''}</div><label for="shr" style="font-weight:600">Share your climb</label><textarea class="share" id="shr" readonly>${esc(share)}</textarea>
+ <div class="row" style="margin-top:12px"><button class="btn" id="cp">Copy</button><button class="btn red" id="again">${G.mode==='set'?'Another set':'Climb again'}</button><button class="btn ghost" id="back">Base camp</button></div>`;
+ goto('sum');const wireF=()=>$$('#bellwrap .fld button').forEach(b=>b.onclick=()=>{S.field=b.dataset.f;save();$('#bellwrap').innerHTML=bellHTML(simulate(G.res,S.field));wireF()});wireF();let t0=performance.now();const tgt=G.total;const st=t=>{const k=Math.min(1,(t-t0)/1600);$('#bigc').textContent=fmt(tgt*(1-Math.pow(1-k,3)))+' m';if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st);
+ if(G.res.some(x=>x.ti===5))setTimeout(()=>burst(true),900);
+ $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(share);$('#cp').textContent='Copied'}catch(e){const t=$('#shr');t.select();$('#cp').textContent='Selected, press copy'}};
+ $('#again').onclick=G.mode==='set'?startSet:startFree;$('#back').onclick=()=>goto('home')}
+
+/* ---------- snow burst ---------- */
+function burst(gold){const c=$('#fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const ps=[];const cs=gold?['#e2b34a','#fff6e0','#b5372b']:['#ffffff','#cfe8ef','#9fd0dc'];
+ for(let i=0;i<(gold?160:90);i++)ps.push({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*14,vy:-Math.random()*12-3,r:Math.random()*4+2,c:pick(cs),l:1});
+ const f=()=>{x.clearRect(0,0,c.width,c.height);let alive=0;for(const p of ps){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.l-=.012;if(p.l>0){alive++;x.globalAlpha=p.l;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}}if(alive)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)};f()}
+
+/* ---------- trail ---------- */
+function trail(){const n=D.groups.length,H=n*84+90,Wd=360;const pts=[];for(let i=0;i<n;i++){pts.push([180+Math.sin(i*1.15)*112,H-50-i*84])}
+ let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<n;i++){const[a,b]=pts[i-1],[c,e]=pts[i];d+=` C${a} ${b-42} ${c} ${e+42} ${c} ${e}`}
+ const cleared=Object.keys(S.camps).filter(k=>S.camps[k].flag).length;let hi=0;for(let i=1;i<=n;i++)if(S.camps[i]&&S.camps[i].flag)hi=i;
+ const next=(()=>{for(let i=1;i<=n;i++)if(!(S.camps[i]&&S.camps[i].flag))return i;return 0})();
+ $('#flagcount').textContent=`${cleared}/${n} flags`;
+ $('#trailbox').innerHTML=`<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Trail of ${n} camps">
+ <path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 7" opacity=".5"/>
+ <path id="progp" class="prog" d="${d}" fill="none" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>
+ ${pts.map(([x,y],i)=>{const g=i+1,c=S.camps[g]||{},fl=c.flag;const inr=g<=S.range;return`<g class="camp ${g===next?'next':''}" data-g="${g}" tabindex="0" role="button" aria-label="Camp ${g}${fl?', flag planted':''}">
+ <circle cx="${x}" cy="${y}" r="20" fill="${fl?'var(--red)':'var(--paper)'}" stroke="${g===next?'var(--ice)':'var(--ink)'}" stroke-width="3" opacity="${inr||fl?1:.55}"/>
+ <text x="${x}" y="${y+6}" text-anchor="middle" font-family="VT323" font-weight="600" font-size="24" fill="${fl?'#fff8ea':'var(--ink)'}">${g}</text>
+ ${fl?`<path d="M${x+14} ${y-14} v-28" stroke="var(--ink)" stroke-width="2.4"/><path d="M${x+15} ${y-42} l18 5 l-18 5 z" fill="var(--red)" stroke="var(--ink)" stroke-width="1.4"/>`:''}
+ <text x="${x>180?x-32:x+32}" y="${y+5}" text-anchor="${x>180?'end':'start'}" font-size="17" fill="var(--ink2)" font-family="VT323">${c.best!=null?'best '+c.best+'/'+qlen(g):D.groups[i].length+' words'}</text></g>`}).join('')}</svg>`;
+ const pp=$('#progp'),L=pp.getTotalLength();let target=0;if(hi>1){let lo=0,hi2=L;const ty=pts[hi-1][1];for(let k=0;k<30;k++){const m=(lo+hi2)/2;if(pp.getPointAtLength(m).y>ty)lo=m;else hi2=m}target=lo}
+ pp.style.strokeDasharray=L;pp.style.strokeDashoffset=L;requestAnimationFrame(()=>requestAnimationFrame(()=>{pp.style.strokeDashoffset=L-target}));
+ $$('#trailbox .camp').forEach(g=>{const go=()=>camp(+g.dataset.g);g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+ const tb=$('#trailbox'),focus=pts[Math.max(0,(next||n)-1)][1];setTimeout(()=>{const svg=tb.querySelector('svg');tb.scrollTop=focus/H*svg.clientHeight-tb.clientHeight/2},30)}
+const qlen=g=>D.groups[g-1].length;
+
+function camp(g){const ws=D.groups[g-1],c=S.camps[g]||{};
+ $('#s-camp').innerHTML=`<div class="camp-head"><span class="chip" style="color:var(--ice)">Group ${g} of ${D.groups.length}</span><h2 style="margin-top:10px">Camp ${g}${c.flag?' <span style="color:var(--red)">· flag planted</span>':''}</h2><div class="row" style="margin-top:8px">${miniRing(c.flag?ws.length:0,ws.length,g,56)}<span class="muted">${c.flag?`All ${ws.length} words count toward your progress ring.`:`Clear the ridge to add these ${ws.length} words to your progress ring.`}</span></div>
+ <p class="muted">${ws.length} words. ${c.best!=null?`Best crossing: ${c.best}/${qlen(g)}.`:'Not crossed yet.'} Survey first, then cross the ridge: every one of the ${qlen(g)} words gets a question (meaning, context, or correct usage), and ${Math.ceil(qlen(g)*.8)} right plants the flag.</p></div>
+ <div class="row"><button class="btn" id="sv">Survey the camp (flashcards)</button><button class="btn red" id="cr">Cross the ridge (quiz)</button>${ws.some(w=>S.hard[w])?`<button class="btn" id="svh">★ Only my difficult ones (${ws.filter(w=>S.hard[w]).length})</button>`:''}<button class="btn ghost" id="bk">Back to the trail</button></div>
+ <div class="wl">${ws.slice().sort().map(w=>`<button data-w="${esc(w)}" class="${S.crev[w]?'shaky':''}"><span class="dot" style="color:${tcol(tierI(W[w].a))}"></span>${esc(w)}</button>`).join('')}</div>
+ <div id="peek"></div>`;
+ goto('camp',true);$('#sv').onclick=()=>cards(ws,g);$('#cr').onclick=()=>quiz(ws,g);$('#bk').onclick=()=>goto('trail');if($('#svh'))$('#svh').onclick=()=>cards(ws.filter(w=>S.hard[w]),g);
+ $$('#s-camp .wl button').forEach(b=>b.onclick=()=>{const w=b.dataset.w;$('#peek').innerHTML=`<div class="prompt" style="margin-top:6px"><div class="res-word" style="font-size:34px">${esc(w)}</div>${wordBlock(w)}</div>`})}
+
+/* ---------- flashcards ---------- */
+function cards(ws,g){let deck=shuffle(ws),i=0,shaky=0;const L=g==='hard'?'Difficult words':'Camp '+g,back=()=>g==='hard'?hardScreen():camp(g);
+ const draw=()=>{if(i>=deck.length){$('#s-cards').innerHTML=`<h2 style="font-size:40px;font-style:italic">${L} surveyed</h2><p class="muted">${deck.length-shaky} solid, ${shaky} sent to the crevasse.</p><div class="row"><button class="btn red" id="cr2">${g==='hard'?'Quiz me on these':'Cross the ridge now'}</button><button class="btn ghost" id="bk2">Back</button></div>`;$('#cr2').onclick=()=>quiz(ws,g);$('#bk2').onclick=back;return}
+  const w=deck[i],e=W[w],t=tierI(e.a);
+  $('#s-cards').innerHTML=`<div class="hud"><span class="chip" style="color:var(--ice)">${L} · card ${i+1} of ${deck.length}</span><button class="btn ghost" id="bk3">Back</button></div>
+  <div class="cardwrap"><div class="fc" id="fc" tabindex="0" role="button" aria-label="Flip card"><div class="face"><div class="w">${esc(w)}</div><div style="text-align:center"><span class="chip" style="color:${tcol(t)}">${TIERS[t][0]} · ${fmt(e.a)} m</span></div><p class="muted" style="text-align:center;margin:8px 0 0">Recall the meaning, then tap to flip</p></div>
+  <div class="face back"><div class="res-word" style="font-size:30px">${esc(w)}</div>${wordBlock(w)}</div></div></div>
+  <div class="cardbar"><button class="btn ${S.hard[w]?'red':''}" id="hd">${S.hard[w]?'★ Difficult':'☆ Mark difficult'}</button><button class="btn" id="sh">Shaky, to the crevasse</button><button class="btn ice" id="gt">Got it</button></div>`;
+  const fc=$('#fc');fc.onclick=()=>{fc.classList.toggle('flip');sfx.flip()};fc.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();fc.click()}};
+  markSeen(w);$('#sh').onclick=()=>{S.crev[w]=S.crev[w]||{n:0};delete S.known[w];save();shaky++;i++;draw()};$('#gt').onclick=()=>{markKnown(w);i++;draw()};$('#bk3').onclick=back;$('#hd').onclick=()=>{toggleHard(w);const b=$('#hd');b.classList.toggle('red',!!S.hard[w]);b.textContent=S.hard[w]?'★ Difficult':'☆ Mark difficult'};fc.focus({preventScroll:true})};
+ goto('cards',true);draw()}
+
+/* ---------- quiz ---------- */
+function hlWord(o,w){const i=o.toLowerCase().indexOf(w.toLowerCase());return i<0?esc(o):esc(o.slice(0,i))+'<b style="color:var(--red)">'+esc(o.slice(i,i+w.length))+'</b>'+esc(o.slice(i+w.length))}
+function makeQs(ws,n,r=Math.random){const qs=[];const pool=shuffle(ws,r).slice(0,n);const off=Math.floor(r()*3);const cnt={};
+ const pickD=(w,list,k,map=x=>x)=>{const e=W[w],pos=posOf(w);const cand=x=>x!==w&&!nearW(x,w)&&posOf(x)===pos;const out=[];
+  const lk=lookalike(w,ALL.filter(cand));if(lk)out.push(lk);
+  const opp=e.t.flatMap(t=>(OPP[t]||[]).flatMap(c=>CL[c]||[])).filter(cand);if(opp.length){const o=opp.sort((a,b)=>(cnt[a]||0)-(cnt[b]||0)||(W[b].g===e.g)-(W[a].g===e.g))[0];if(!out.includes(o))out.push(o)}
+  const grp=shuffle(list.filter(x=>cand(x)&&!out.includes(x)),r).sort((a,b)=>(cnt[a]||0)-(cnt[b]||0));for(const x of grp)if(out.length<k)out.push(x);
+  for(const x of shuffle(ALL,r))if(out.length<k&&cand(x)&&!out.includes(x))out.push(x);
+  out.forEach(x=>cnt[x]=(cnt[x]||0)+1);return out.slice(0,k).map(map)};
+ pool.forEach((w,i)=>{const e=W[w];let ty=['word','ctx','use'][(i+off)%3];
+  const usable=x=>x!==w&&W[x].x&&posOf(x)===posOf(w)&&!nearW(x,w);
+  if(ty==='use'&&(!e.x||ALL.filter(usable).length<3))ty='word';if(ty==='ctx'&&!e.x)ty='word';
+  if(ty==='word'){const o=[e.d,...pickD(w,ws,4,x=>W[x].d)];qs.push({w,ty,t:15,q:`What does <em>${esc(w)}</em> mean?`,a:e.d,o:shuffle(o,r)})}
+  else if(ty==='ctx'){const o=[w,...pickD(w,ws,4)];qs.push({w,ty,t:15,q:esc(blankOf(w)).replace(/____([,.;:!?]*)/,'<span style="white-space:nowrap"><span class="blank">&nbsp;</span>$1</span>'),a:w,o:shuffle(o,r)})}
+  else{const others=shuffle(ws.filter(usable),r);for(const x of shuffle(ALL,r))if(others.length<3&&usable(x)&&!others.includes(x))others.push(x);
+   const o=[e.x,...others.slice(0,3).map(x=>{const b=blankOf(x);return b.replace('____',/^____/.test(b)?w.charAt(0).toUpperCase()+w.slice(1):w)})];
+   qs.push({w,ty,t:30,q:`Which sentence uses <em>${esc(w)}</em> correctly?`,a:e.x,o:shuffle(o,r),hl:w})}});
+ return qs}
+let QT=null;
+function quiz(ws,g,crev){const n=crev?Math.min(10,ws.length):g==='hard'?Math.min(15,ws.length):qlen(g);const qs=crev?makeQs(ws.slice(0,n),n).map(q=>q):makeQs(ws,n);
+ let i=0,right=0,combo=0,score=0;goto('quiz',true);
+ const draw=()=>{clearInterval(QT);if(i>=qs.length)return end();const q=qs[i];const T=q.t||15;let left=T;
+  $('#s-quiz').innerHTML=`<div class="hud"><span class="chip" style="color:var(--ice)">${crev?'Crevasse rescue':g==='hard'?'Difficult words':'Camp '+g+' ridge'} · ${i+1} of ${qs.length}</span><span class="num" style="font-weight:600">${right} right · ${fmt(score)} m</span></div>
+  <div class="oxy" id="oxy"><i id="oxi"></i></div><div class="q"><span class="muted" style="font-size:18px;font-weight:600">${{word:'What does it mean?',ctx:'Which word fits?',use:'Which sentence makes sense?'}[q.ty]}</span><h2>${q.q}</h2>
+  <div class="opts">${q.o.map((o,k)=>`<button class="opt${q.hl?' use':''}" data-k="${k}">${q.hl?hlWord(o,q.hl):esc(o)}</button>`).join('')}</div><div id="qf" style="margin-top:12px;min-height:28px"></div></div>`;
+  const oxi=$('#oxi');oxi.style.transform='scaleX(1)';
+  QT=setInterval(()=>{left-=.1;oxi.style.transform=`scaleX(${Math.max(0,left/T)})`;if(left<5)$('#oxy').classList.add('low');if(left<=0){clearInterval(QT);answer(-1)}},100);
+  const answer=k=>{clearInterval(QT);const bs=$$('#s-quiz .opt');bs.forEach(b=>b.disabled=true);const ok=k>=0&&q.o[k]===q.a;
+   bs.forEach((b,j)=>{if(q.o[j]===q.a)b.classList.add('ok');else if(j===k)b.classList.add('no')});
+   markSeen(q.w);if(ok){right++;combo++;markKnown(q.w,true);const gain=300+Math.round(left*40)*(combo>=3?2:1);score+=gain;sfx.ok(Math.min(5,combo));
+    if(crev){const c=S.crev[q.w];if(c){c.n=(c.n||0)+1;if(c.n>=2)delete S.crev[q.w]}}
+    $('#qf').innerHTML=combo>=3?`<span class="combo">Rope team x${combo}: double oxygen bonus</span>`:`<b style="color:var(--t1)">+${gain} m</b>`}
+   else{combo=0;sfx.bad();S.crev[q.w]={n:0};$('#qf').innerHTML=`<b style="color:var(--red)">${k<0?'Out of oxygen.':'Slipped.'}</b> <b>${esc(q.w)}</b>: ${esc(W[q.w].d)}`}
+   save();setTimeout(()=>{i++;draw()},ok?900:2200)};
+  $$('#s-quiz .opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k))};
+ const end=()=>{const need=Math.ceil(qs.length*.8),pass=right>=need;
+  if(!crev&&g!=='hard'){const c=S.camps[g]=S.camps[g]||{};c.best=Math.max(c.best||0,right);if(pass)c.flag=true}S.total+=score;save();
+  $('#s-quiz').innerHTML=`<h2 style="font-size:clamp(32px,6vw,46px);font-style:italic">${crev?'Rescue complete':g==='hard'?'Drill complete':pass?'Flag planted':'Turned back by the weather'}</h2>
+  <div class="big">${right}/${qs.length}</div><p class="muted">${fmt(score)} m gained. ${crev?`${Object.keys(S.crev).length} words still in the crevasse.`:pass?`Camp ${g} is yours.`:`You need ${need} to plant the flag. Missed words went to the crevasse.`}</p>
+  <div class="row">${crev?`<button class="btn red" id="q1">Rescue more</button>`:`<button class="btn red" id="q1">${pass?'On to camp '+Math.min(D.groups.length,g+1):'Try the ridge again'}</button>`}<button class="btn ghost" id="q2">${crev?'Base camp':'Back to the trail'}</button></div>`;
+  if(g==='hard'){$('#q1').textContent='Drill again';$('#q2').textContent='Back to the list'}
+  if(pass&&!crev&&g!=='hard')burst(true);
+  $('#q1').onclick=()=>g==='hard'?quiz(ws,g):crev?crevasse():pass?camp(Math.min(D.groups.length,g+1)):quiz(ws,g);$('#q2').onclick=()=>g==='hard'?hardScreen():goto(crev?'home':'trail')};
+ draw()}
+
+function crevasse(){const ws=shuffle(Object.keys(S.crev).filter(w=>W[w]));
+ if(!ws.length){$('#s-quiz').innerHTML=`<h2 style="font-size:40px;font-style:italic">The crevasse is empty</h2><p class="muted">Words land here when you miss them in a ridge crossing, mark a card shaky, or tap + on a route.</p><button class="btn red" id="cz">Head to the trail</button>`;goto('quiz',true);$('#cz').onclick=()=>goto('trail');return}
+ quiz(ws,0,true)}
+
+/* ---------- guide ---------- */
+let GL=80;
+function guide(){const q=$('#gq').value.trim().toLowerCase(),g=+$('#gg').value;
+ let ws=ALL.filter(w=>{const e=W[w];if(g===-1&&!S.hard[w])return false;if(g>0&&!D.groups[g-1].includes(w))return false;if(!q)return true;return w.includes(q)||e.d.toLowerCase().includes(q)||e.r.some(r=>D.roots[r][0].toLowerCase().includes(q)||D.roots[r][1].includes(q))||(e.e||'').toLowerCase().includes(q)});
+ ws.sort();$('#gcount').textContent=`${ws.length} words${q||g?' match':''}`;
+ $('#glist').innerHTML=ws.slice(0,GL).map(w=>{const e=W[w],t=tierI(e.a);return`<details class="gi"><summary><div><b>${esc(w)}</b><span class="d">${esc(e.d)}</span></div><span class="chip" style="color:${tcol(t)}">${TIERS[t][0]}</span></summary>${wordBlock(w)}</details>`}).join('')||'<p class="muted">No words found. Try part of a meaning, like "praise".</p>';
+ $('#gmore').style.display=ws.length>GL?'':'none'}
+$('#gq').oninput=()=>{GL=80;guide()};$('#gg').onchange=()=>{GL=80;guide()};$('#gmore').onclick=()=>{GL+=80;guide()};
+
+/* ---------- home ---------- */
+function toggleHard(w){if(S.hard[w]){delete S.hard[w];sfx.unchime()}else{S.hard[w]=1;sfx.chime()}save();
+ $$('[data-star]').forEach(b=>{if(b.dataset.star===w){b.classList.toggle('on',!!S.hard[w]);b.textContent=S.hard[w]?'★ On difficult list':'☆ Add to difficult'}})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-star]');if(!b)return;e.stopPropagation();e.preventDefault();toggleHard(b.dataset.star)},true);
+function hardScreen(){const ws=Object.keys(S.hard).filter(w=>W[w]).sort((a,b)=>W[a].g-W[b].g||a.localeCompare(b));
+ $('#s-camp').innerHTML=`<div class="camp-head"><span class="chip" style="color:var(--red)">★ Your list</span><h2 style="margin-top:10px">Difficult words</h2>
+ <p class="muted">${ws.length?`${ws.length} word${ws.length===1?'':'s'} you've starred. Drill only these, skipping the ones you already know.`:'Nothing starred yet. Star words from flashcards, the field guide, a camp, or any answer screen.'}</p></div>
+ <div class="row">${ws.length?`<button class="btn" id="hv">Flashcards</button><button class="btn red" id="hq">Quiz me (timed)</button>`:`<button class="btn red" id="hv">Open the trail</button>`}<button class="btn ghost" id="hb">Base camp</button></div>
+ <div class="wl">${ws.map(w=>`<button data-w="${esc(w)}"><span class="dot" style="color:${tcol(tierI(W[w].a))}"></span>${esc(w)} <small class="muted">g${W[w].g}</small></button>`).join('')}</div><div id="peek"></div>`;
+ goto('camp',true);$('#hb').onclick=()=>goto('home');
+ if(ws.length){$('#hv').onclick=()=>cards(ws,'hard');$('#hq').onclick=()=>quiz(ws,'hard')}else $('#hv').onclick=()=>goto('trail');
+ $$('#s-camp .wl button').forEach(b=>b.onclick=()=>{const w=b.dataset.w;$('#peek').innerHTML=`<div class="prompt" style="margin-top:6px"><div class="res-word" style="font-size:34px">${esc(w)}</div>${wordBlock(w)}</div>`})}
+function header(){const n=new Date();$('#exno').textContent=(S.name?S.name+"'s expedition · ":'')+'Practice set #'+((S.sets||0)+1);$('#exdate').textContent=n.getDate()+' '+n.toLocaleString('en-GB',{month:'long'});
+ const d=S.last&&S.last.length?S.last:null;$('#hpips').innerHTML=d?d.map(t=>t<0?'<i class="e"></i>':`<i style="background:${tcol(t)}"></i>`).join(''):'<i style="background:var(--red)"></i>'+'<i class="e"></i>'.repeat(3)+'<i style="background:var(--red)"></i>'}
+const BEAR=['Base camp crowd. Plenty of mountain left.','Above the pines. Respectable.','On the ridge. The air thins.','Ice underfoot. Serious vocabulary.','Crevasse country. Few climbers make it.','Top of the world. Absurd.'];
+const TNAME={mixed:'SE + TC + context',se:'sentence equivalence',tc:'text completion',cx:'words in context',word:'word climb'};
+function miniRing(k,n,g,sz=40){const C=2*Math.PI*15,f=n?k/n:0;return`<button class="mini ${k===n&&n?'full':''}" data-g="${g}" style="width:${sz}px;height:${sz}px" aria-label="Group ${g}: ${k} of ${n} known"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" style="stroke:color-mix(in srgb,var(--ink) 14%,var(--paper))"/><circle cx="20" cy="20" r="15" style="stroke:var(--red);stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${(C*(1-f)).toFixed(1)}"/></svg><span>${g}</span></button>`}
+let RINGPREV=-1;
+function ringUI(){const tot=ALL.length,C=2*Math.PI*60,fl=[];D.groups.forEach((ws,i)=>{if(S.camps[i+1]&&S.camps[i+1].flag)fl.push(i+1)});
+ const set={};fl.forEach(g=>D.groups[g-1].forEach(w=>set[w]=1));const k=Object.keys(set).length;
+ const rk=$('#rknown');if(!rk)return;rk.style.strokeDasharray=`${C} ${C}`;requestAnimationFrame(()=>requestAnimationFrame(()=>{rk.style.strokeDashoffset=C*(1-k/tot)}));
+ if(!$('#rticks').innerHTML)$('#rticks').innerHTML=[0,1,2,3].map(q=>{const a=q*Math.PI/2;return`<line x1="${70+Math.cos(a)*50}" y1="${70+Math.sin(a)*50}" x2="${70+Math.cos(a)*54}" y2="${70+Math.sin(a)*54}"/>`}).join('');
+ const el=$('#kn'),from=RINGPREV<0?0:RINGPREV,t0=performance.now();if(k!==RINGPREV){if(RINGPREV>=0&&k>RINGPREV)sfx.sweep();const st=t=>{const q=Math.min(1,(t-t0)/1500);el.textContent=fmt(from+(k-from)*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(st)};requestAnimationFrame(st)}RINGPREV=k;
+ $('#ksub').innerHTML=`of ${fmt(tot)} words<br>${fl.length} of ${D.groups.length} camps`;
+ const rg=[];for(let g=S.from;g<=S.range;g++)rg.push(g);const rw={},rd={};rg.forEach(g=>D.groups[g-1].forEach(w=>{rw[w]=1;if(set[w])rd[w]=1}));const a=Object.keys(rd).length,b=Object.keys(rw).length;
+ $('#knr').textContent=`Groups ${S.from}–${S.range}: ${a} of ${b} words (${b?Math.round(a/b*100):0}%)`;
+ $('#minis').innerHTML=D.groups.map((ws,i)=>miniRing(fl.includes(i+1)?ws.length:0,ws.length,i+1)).join('');
+ $$('#minis .mini').forEach(b=>b.onclick=()=>camp(+b.dataset.g))}
+function home(){$('#rg').textContent=S.range;$('#rf').textContent=S.from;$('#namecard').hidden=!!(S.name||S.nameSkip);$('#lb-name').textContent=S.name||'';
+ $$('#stype button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.stype)));$$('#slen button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===S.slen)));$$('#sdiff button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===(S.sdiff||'hard'))));
+ $$('#spre button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.r===S.from+'-'+S.range)));
+ const nctx=ALL.filter(w=>inR(w)).length,nq=S.stype==='cx'?nctx:D.qs.filter(q=>q.a.every(inR)&&(S.stype==='mixed'||q.t===S.stype.toUpperCase())).length+(S.stype==='mixed'?nctx:0);
+ $('#daily-sub').textContent=`${S.slen} questions · groups ${S.from}–${S.range} · ${S.stype==='word'?'':(S.sdiff==='standard'?'standard · ':'hard · ')}${TNAME[S.stype]}${S.stype==='word'?' · find words for a meaning':` · ${nq} questions in range`}`;
+ $('#stub').textContent='Set '+((S.sets||0)+1);$('#setmsg').textContent='';
+ const cl=Object.values(S.camps).filter(c=>c.flag).length,cv=Object.keys(S.crev).length,hv=Object.keys(S.hard).length;
+ $('#lb-streak').textContent=`${S.sets||0} sets logged`;$('#pass-n').textContent=`${cl} of 38 camps`;let nc=1;while(nc<38&&S.camps[nc]&&S.camps[nc].flag)nc++;$('#nextcamp').textContent=nc;
+ $('#crev-k').textContent=`${cv} letter${cv===1?'':'s'}`;$('#hard-n').textContent=`${hv} word${hv===1?'':'s'}`;
+ $('#stats').innerHTML=`Best ${fmt(S.best)} m<br>Total ${fmt(S.total)} m`;setSync(SYNC);
+ ringUI();$('#ladder').innerHTML=TIERS.map((t,i)=>`<div class="bl"><span class="dot" style="color:${tcol(i)};width:14px;height:14px"></span><span style="color:${tcol(i)}">${fmt(t[1])}${i<5?'–'+fmt(TIERS[i+1][1]-1):'+'} m</span><span class="q"><b style="font-weight:400;color:${tcol(i)}">${t[0]}.</b> ${BEAR[i]}</span></div>`).join('');header()}
+$('#nameform').onsubmit=e=>{e.preventDefault();const v=$('#namein').value.trim().slice(0,24);if(!v)return;S.name=v;save();sfx.chime();home()};
+$('#nameskip').onclick=()=>{S.nameSkip=1;save();home()};
+$('#nm-edit').onclick=()=>{$('#namecard').hidden=false;$('#namein').value=S.name||'';$('#namein').focus()};
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))),dec=t=>JSON.parse(decodeURIComponent(escape(atob(t.trim().replace(/^SUMMIT1:/,'')))));
+$('#bk-copy').onclick=async()=>{const code='SUMMIT1:'+enc(S);$('#bk-box').hidden=false;$('#bk-txt').value=code;try{await navigator.clipboard.writeText(code);$('#bk-msg').textContent='Copied. Paste it into Summit on your other device.'}catch(e){$('#bk-txt').select();$('#bk-msg').textContent='Select all and copy this code.'}};
+$('#bk-open').onclick=()=>{$('#bk-box').hidden=false;$('#bk-txt').value='';$('#bk-msg').textContent='';$('#bk-txt').focus()};
+$('#bk-go').onclick=()=>{let c=null;try{c=dec($('#bk-txt').value)}catch(e){}if(!c||typeof c!=='object'){$('#bk-msg').textContent="That code didn't work. Copy the whole thing, starting with SUMMIT1:";sfx.bad();return}
+ const nm=S.name;S=mergeS(S,c);if(!S.name&&c.name)S.name=c.name;else if(nm)S.name=nm;save();$('#bk-msg').textContent='Restored and merged. Nothing was lost.';sfx.learn();home()};
+$$('#stype button').forEach(b=>b.onclick=()=>{S.stype=b.dataset.v;save();home()});
+$$('#slen button').forEach(b=>b.onclick=()=>{S.slen=+b.dataset.v;save();home()});$$('#sdiff button').forEach(b=>b.onclick=()=>{S.sdiff=b.dataset.v;save();home()});
+$$('#spre button').forEach(b=>b.onclick=()=>{const[a,z]=b.dataset.r.split('-').map(Number);S.from=a;S.range=z;save();home()});
+$('#rf-m').onclick=()=>{S.from=Math.max(1,S.from-1);save();home()};$('#rf-p').onclick=()=>{S.from=Math.min(S.range,S.from+1);save();home()};
+function banner(){const cv=$('#bcv');if(!cv)return;const x=cv.getContext('2d'),r=rng('summit-banner');const P=(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a,b,w,h)};x.clearRect(0,0,200,74);
+ const sky=['#93c9e2','#a9d5e8','#bfe0ec','#d6ecf0'];for(let y=6;y<58;y++){const k=Math.min(3,Math.floor((y-6)/13));for(let xx=6;xx<194;xx++){let c=sky[k];if((y-6)%13===12&&k<3&&(xx+y)%2)c=sky[k+1];P(xx,y,1,1,c)}}
+ for(let a=-5;a<=5;a++)for(let b=-5;b<=5;b++)if(a*a+b*b<=26)P(164+a,17+b,1,1,'#fff1bf');
+ for(const[cx,cy]of[[30,14],[96,10],[136,20]]){P(cx,cy,14,3,'#fbfdfd');P(cx+3,cy-2,7,2,'#fbfdfd');P(cx+1,cy+3,12,1,'#d9ecf2')}
+ for(let xx=6;xx<194;xx++){const h=Math.round(22+6*Math.sin(xx*.07)+4*Math.sin(xx*.19+1)+2*Math.sin(xx*.5));const top=58-h;P(xx,top,1,58-top,'#8fb0c2');if(top<34)P(xx,top,1,2,'#eef4f5')}
+ const peak=(ax,ay,l,rr,lc,sc)=>{for(let y=ay;y<58;y++){const t=(y-ay)/(58-ay),xl=Math.round(ax-(ax-l)*t+(r()*2-1)),xr=Math.round(ax+(rr-ax)*t+(r()*2-1));for(let xx=xl;xx<=xr;xx++){const snow=y<ay+12+Math.round(r()*3);P(xx,y,1,1,xx<ax?(snow?'#f7f3ea':lc):(snow?'#cdd7dc':sc))}}};
+ peak(66,25,24,112,'#7f929d','#62737e');peak(124,12,66,182,'#6b7d89','#4c5c67');
+ for(let xx=6;xx<194;xx++){const g=50+Math.round(Math.sin(xx*.3)*1.2);P(xx,g,1,58-g,(xx%7===0)?'#6a9a55':'#82b36a')}
+ for(let k=0;k<16;k++){const tx=8+Math.floor(r()*182),ty=47+Math.floor(r()*5);P(tx,ty+4,1,3,'#4a2f1b');for(let j=0;j<5;j++)P(tx-Math.floor(j/2),ty+j,1+2*Math.floor(j/2),1,'#3f6b3a')}
+ P(42,45,116,11,'#f3e6c6');P(42,45,116,1,'#2b2118');P(42,55,116,1,'#2b2118');
+ P(4,4,192,2,'#2b2118');P(4,58,192,2,'#2b2118');P(4,4,2,56,'#2b2118');P(194,4,2,56,'#2b2118');P(6,6,188,1,'#c9a25a');P(6,57,188,1,'#c9a25a');P(6,6,1,51,'#c9a25a');P(193,6,1,51,'#c9a25a');
+ for(let xx=4;xx<196;xx++){const h=Math.floor(r()*4);if(h)P(xx,4-h,1,h,r()<.5?'#6aa84f':'#3f6b3a');P(xx,4,1,1,'#5c8f45')}
+ P(4,60,192,4,'#6b4428');P(4,63,192,1,'#2b2118');
+ for(let k=0;k<26;k++){const rx=8+Math.floor(r()*184),len=2+Math.floor(r()*9);for(let j=0;j<len;j++)P(rx+(j%3===2?1:0),64+j,1,1,'#4a2f1b')}
+ for(const tx of[50,100,150]){P(tx,64,3,6,'#e0b24a');P(tx+1,70,1,2,'#b07a2a');P(tx,64,3,1,'#2b2118')}}
+$('#rg-m').onclick=()=>{S.range=Math.max(S.from,S.range-1);save();home()};$('#rg-p').onclick=()=>{S.range=Math.min(38,S.range+1);save();home()};
+
+/* ---------- routing ---------- */
+const VIEWS={home,trail,guide,play:()=>{},sum:()=>{},camp:()=>{},cards:()=>{},quiz:()=>{}};
+function goto(v,noHash){clearInterval(QT);sfx.whoosh();$$('.screen').forEach(s=>s.classList.remove('on'));$('#s-'+v).classList.add('on');
+ if(['home','trail','guide'].includes(v)&&!noHash){if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);VIEWS[v]()}
+ window.scrollTo({top:0,behavior:'smooth'})}
+function route(){const h=location.hash.slice(1);goto(['trail','guide'].includes(h)?h:'home')}
+$('#home-btn').onclick=()=>goto('home');
+$('#go-daily').onclick=startSet;$('#go-free').onclick=startFree;$('#go-trail').onclick=()=>goto('trail');$('#go-crev').onclick=crevasse;$('#go-guide').onclick=()=>goto('guide');$('#go-hard').onclick=hardScreen;$('#go-pass').onclick=()=>goto('trail');
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('#s-play').classList.contains('on')&&G&&G.done&&document.activeElement.tagName!=='BUTTON'){const n=$('#nx');if(n)n.click()}});
+boot();
+}
+</script>
+</body>
+</html>
